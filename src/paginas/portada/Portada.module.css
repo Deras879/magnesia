@@ -36,6 +36,19 @@
   width: 100%;
 }
 
+/* Son cuatro: dos y dos, o las cuatro en fila. Con tres columnas, una se quedaría sola. */
+@media (min-width: 600px) {
+  .empezar > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .empezar > ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .encabezado {
   display: grid;
   gap: 12px;

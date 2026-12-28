@@ -16,6 +16,26 @@ for (const ancho of [320, 375, 768, 1280]) {
   })
 }
 
+test('las cuatro piezas para empezar llenan sus filas a cualquier ancho', async ({ page }) => {
+  const piezas = page.getByRole('region', { name: 'Cuatro piezas para empezar' }).getByRole('listitem')
+  for (const [ancho, porFila] of [
+    [375, 1],
+    [600, 2],
+    [768, 2],
+    [900, 2],
+    [1023, 2],
+    [1024, 4],
+    [1180, 4],
+    [1280, 4],
+  ] as const) {
+    await page.setViewportSize({ width: ancho, height: 800 })
+    const alturas = await piezas.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)))
+    expect(alturas).toHaveLength(4)
+    expect(alturas.filter((y) => y === alturas[0]), `por fila a ${ancho} px`).toHaveLength(porFila)
+    await sinDesplazamientoHorizontal(page)
+  }
+})
+
 test('lleva al catálogo y a cada categoría', async ({ page }) => {
   const discos = page.getByRole('navigation', { name: 'Categorías' }).getByRole('link')
   await expect(discos).toHaveText(['Discos', 'Barras', 'Mancuernas', 'Pesas rusas', 'Bancos', 'Accesorios'])
