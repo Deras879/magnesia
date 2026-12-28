@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test'
+import { expect } from '@playwright/test'
 import { productos } from '../src/productos'
-import { enCabecera, sinDesplazamientoHorizontal } from './comun'
+import { enCabecera, sinDesplazamientoHorizontal, test } from './comun'
 
 test('la cabecera lleva a cada página y marca la actual', async ({ page }) => {
   await page.goto('/')

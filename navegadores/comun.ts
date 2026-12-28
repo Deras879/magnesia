@@ -1,4 +1,17 @@
-import { expect, type Page } from '@playwright/test'
+import { expect, test as base, type Page } from '@playwright/test'
+
+/** Como `test` de Playwright, pero falla si alguna pestaña escribe un error o un aviso en la consola. */
+export const test = base.extend({
+  context: async ({ context }, usar) => {
+    const errores: string[] = []
+    context.on('console', (mensaje) => {
+      if (['error', 'warning'].includes(mensaje.type())) errores.push(mensaje.text())
+    })
+    context.on('weberror', (error) => errores.push(String(error.error())))
+    await usar(context)
+    expect(errores, 'errores y avisos en la consola').toEqual([])
+  },
+})
 
 /** El enlace de la cabecera, que lleva el contador en su nombre: «Carrito 2 unidades». */
 export const enCabecera = (page: Page, nombre: string | RegExp) =>

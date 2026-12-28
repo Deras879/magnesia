@@ -1,5 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
-import { enCabecera, sinDesplazamientoHorizontal } from './comun'
+import { expect, type Page } from '@playwright/test'
+import { enCabecera, sinDesplazamientoHorizontal, test } from './comun'
 
 const tarjeta = (page: Page, nombre: string) =>
   page.getByRole('article').filter({ has: page.getByRole('heading', { name: nombre }) })

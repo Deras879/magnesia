@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 import { productos } from '../src/productos'
-import { comprobarRuta, enCabecera, sinDesplazamientoHorizontal } from './comun'
+import { comprobarRuta, enCabecera, sinDesplazamientoHorizontal, test } from './comun'
 
 type Guardada = { id: string; variante?: string; cantidad: number }
 

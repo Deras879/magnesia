@@ -1,7 +1,7 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 import { articuloDe, productos, productosDe, varianteInicial } from '../src/productos'
 import { formatearPeso, formatearPrecio } from '../src/tienda/formato'
-import { comprobarRuta, enCabecera, sinDesplazamientoHorizontal } from './comun'
+import { comprobarRuta, enCabecera, sinDesplazamientoHorizontal, test } from './comun'
 
 /** Los datos y la compra del producto, sin las tarjetas de los demás. */
 const ficha = (page: Page) => page.getByRole('main').locator('div', { has: page.getByRole('heading', { level: 1 }) }).last().locator('..')
