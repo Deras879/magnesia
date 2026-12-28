@@ -33,6 +33,7 @@ export function Catalogo() {
       variantes: new Map(resultados.map(({ producto, varianteId }) => [producto.id, varianteId])),
     }
   }, [filtros])
+  const [primeraLista] = useState(lista)
   const puestos = filtrosPuestos(filtros)
 
   const unica = filtros.categorias.length === 1 ? buscarCategoria(filtros.categorias[0]) : undefined
@@ -133,7 +134,14 @@ export function Catalogo() {
           variantes={variantes}
           criterio={[filtros.desde, filtros.hasta, filtros.disponibles, filtros.orden].join()}
         />
-        {lista.length === 0 && <SinResultados filtros={filtros} puestos={puestos} alCambiar={ponerYEnfocar} />}
+        {lista.length === 0 && (
+          <SinResultados
+            filtros={filtros}
+            puestos={puestos}
+            trasLista={lista !== primeraLista}
+            alCambiar={ponerYEnfocar}
+          />
+        )}
       </section>
     </div>
   )

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { BarraVacia } from '../../componentes/BarraVacia'
 import { productos } from '../../productos'
 import estilos from './Catalogo.module.css'
@@ -6,11 +7,15 @@ import { buscar, sinFiltros, type Filtros, type Puesto } from './filtros'
 type Props = {
   filtros: Filtros
   puestos: readonly Puesto[]
+  /** Si había tarjetas a la vista, espera a que se vayan. Al llegar a la página ya vacía, no. */
+  trasLista: boolean
   alCambiar: (filtros: Filtros) => void
 }
 
 /** Dice por qué no hay nada y ofrece quitar justo lo que estorba. */
-export function SinResultados({ filtros, puestos, alCambiar }: Props) {
+export function SinResultados({ filtros, puestos, trasLista, alCambiar }: Props) {
+  // Cuenta cómo apareció: seguir escribiendo con el aviso puesto no lo hace entrar otra vez.
+  const [espera] = useState(trasLista)
   const soloTexto = puestos.length === 1 && filtros.texto !== ''
   // Con un solo filtro, quitarlo es lo mismo que ver todo.
   const salidas =
@@ -18,7 +23,7 @@ export function SinResultados({ filtros, puestos, alCambiar }: Props) {
       ? []
       : puestos.map((puesto) => ({ ...puesto, hay: buscar(puesto.sin).length })).filter(({ hay }) => hay > 0)
   return (
-    <div className={estilos.vacio}>
+    <div className={estilos.vacio} data-espera={espera || undefined}>
       <h2>{soloTexto ? `No encontramos «${filtros.texto}»` : puestos.length === 1 ? 'Nada cumple ese filtro' : 'Nada cumple todo eso'}</h2>
       <div className={estilos.hueco}>
         <BarraVacia />

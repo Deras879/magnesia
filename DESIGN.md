@@ -46,6 +46,7 @@ Las cosas corren por la barra: entran de lado, frenan y topan.
 | Llegar a otra página | el contenido sube 14 px, visible desde el primer fotograma | 0,36 s, `ASIENTA` |
 | Cambiar el título sin cambiar de página | solo el título sube 14 px | 0,36 s, `ASIENTA` |
 | Filtrar, buscar u ordenar | lo que sale se desvanece y lo que queda se desliza a su sitio | 0,14 s y 0,28 s, `ASIENTA` |
+| Quedarse sin resultados | cuando ya no están las tarjetas, el aviso sube 14 px | 0,28 s tras 0,16 s, `ASIENTA` |
 | Marcar una categoría | su disco corre por la manga hasta el tope | 0,32 s, `ASIENTA` |
 | Abrir los filtros en móvil | el panel se despliega y empuja la lista | 0,28 s, `ASIENTA` |
 | Página sin contenido | la barra vacía entra por la izquierda | 0,5 s, `ASIENTA` |

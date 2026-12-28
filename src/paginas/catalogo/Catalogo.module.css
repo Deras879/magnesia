@@ -441,6 +441,18 @@
   font-size: 1.1875rem;
 }
 
+/* Ocupa el sitio de las tarjetas, que tardan 140 ms en desvanecerse: entra cuando ya no están. */
+.vacio[data-espera] {
+  animation: releva 280ms 160ms var(--asienta) backwards;
+}
+
+@keyframes releva {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
 .vacio h2 {
   overflow-wrap: anywhere;
 }

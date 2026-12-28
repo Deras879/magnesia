@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useIsPresent } from 'motion/react'
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react'
 import { useState, type ReactNode, type Ref } from 'react'
 import { ASIENTA } from '../estilos/movimiento'
 import type { Producto } from '../productos'
@@ -35,6 +35,7 @@ export function RejillaProductos({ productos, variantes, criterio }: Props) {
 
 function Hueco({ llega, children, ref }: { llega: boolean; children: ReactNode; ref?: Ref<HTMLLIElement> }) {
   const sigue = useIsPresent()
+  const quieto = useReducedMotion()
   return (
     <motion.li
       ref={ref}
@@ -43,7 +44,7 @@ function Hueco({ llega, children, ref }: { llega: boolean; children: ReactNode; 
       layout="position"
       initial={llega && { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, transition: { duration: 0.14 } }}
+      exit={{ opacity: 0, transition: { duration: quieto ? 0 : 0.14 } }}
       transition={{ duration: 0.28, ease: ASIENTA }}
     >
       {children}

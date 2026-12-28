@@ -151,6 +151,45 @@ test('sin resultados explica por qué y ofrece quitar lo que estorba', async ({ 
   await expect(nombres(page)).toHaveCount(productos.length)
 })
 
+test('buscar un peso sin espacio lo encuentra', async ({ page }) => {
+  await page.goto('/catalogo')
+  await buscador(page).fill('barra 20kg')
+  await expect(nombres(page)).toHaveText(['Barra olímpica de 20 kg'])
+})
+
+for (const preferencia of ['no-preference', 'reduce'] as const) {
+  test(`el aviso de sin resultados no se pinta sobre las tarjetas, con movimiento ${preferencia}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: preferencia })
+    await page.goto('/catalogo?categoria=bancos')
+    await page.waitForTimeout(600)
+    // En cada fotograma, cuánto se ven a la vez el aviso y la tarjeta más visible.
+    const fotogramas = page.evaluate(async () => {
+      const vistos: { aviso: number; tarjeta: number }[] = []
+      const opacidad = (el: Element | null | undefined) => (el ? Number(getComputedStyle(el).opacity) : 0)
+      let fin = Infinity
+      while (performance.now() < fin) {
+        await new Promise(requestAnimationFrame)
+        const aviso = opacidad(document.querySelector('main h2')?.parentElement)
+        const tarjetas = [...document.querySelectorAll('article')].map((el) => opacidad(el.closest('li')))
+        vistos.push({ aviso, tarjeta: Math.max(0, ...tarjetas) })
+        if (fin === Infinity && document.querySelector('main h2')) fin = performance.now() + 700
+      }
+      return vistos
+    })
+    await buscador(page).fill('zzz')
+    const vistos = await fotogramas
+    expect(vistos.filter(({ aviso, tarjeta }) => aviso > 0.1 && tarjeta > 0.1)).toEqual([])
+    expect(vistos.at(-1)).toEqual({ aviso: 1, tarjeta: 0 })
+  })
+}
+
+test('si la página llega vacía, el aviso se ve desde el primer momento', async ({ page }) => {
+  await page.goto('/catalogo?buscar=zapatillas')
+  const aviso = page.getByRole('heading', { level: 2 }).locator('..')
+  await expect(aviso).toBeVisible()
+  expect(await aviso.evaluate((el) => getComputedStyle(el).animationName)).toBe('none')
+})
+
 test('escribir seguido no pierde letras y el campo se puede borrar', async ({ page }) => {
   await page.goto('/catalogo')
   await buscador(page).pressSequentially('barra olimpica de 15', { delay: 45 })
