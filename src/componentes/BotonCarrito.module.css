@@ -1,0 +1,41 @@
+.grupo {
+  display: grid;
+  gap: 6px;
+}
+
+.boton {
+  width: 100%;
+  padding-inline: 12px;
+}
+
+/* Los dos textos comparten sitio: el botón no cambia de ancho al confirmar. */
+.textos {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.textos > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition:
+    opacity var(--rapido),
+    translate var(--rapido) var(--asienta);
+}
+
+.oculto {
+  opacity: 0;
+  translate: 0 5px;
+}
+
+.estado {
+  color: var(--estado, var(--goma-suave));
+  font-size: var(--t-menor);
+  line-height: 1.35;
+}
+
+.estado[data-rechazado] {
+  color: var(--estado-error, var(--error));
+  font-weight: 650;
+}

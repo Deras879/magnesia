@@ -1,0 +1,30 @@
+.pie {
+  padding-block: 40px;
+  border-top: 2px solid var(--goma);
+  background: var(--tiza);
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--e2) 64px;
+}
+
+.aviso {
+  margin-bottom: 4px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

@@ -1,0 +1,24 @@
+.icono {
+  display: block;
+  transition: scale 280ms var(--asienta);
+}
+
+.fondo {
+  fill: var(--cat-discos);
+  clip-path: inset(100% 0 0);
+  transition: clip-path 280ms var(--asienta);
+}
+
+.icono[data-relleno] .fondo {
+  clip-path: inset(0);
+}
+
+.icono[data-relleno] {
+  animation: late 320ms var(--asienta);
+}
+
+@keyframes late {
+  40% {
+    scale: 1.22;
+  }
+}
