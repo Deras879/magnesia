@@ -88,6 +88,9 @@ const palabrasDe = (texto: string): string[] => normalizar(texto).match(/\d+(?:\
 /** «planos» también encuentra «plano», y «hexagonales», «hexagonal». */
 const sinPlural = (palabra: string) => (palabra.length > 3 ? palabra.replace(/(?<=[^aeiou])es$|s$/, '') : palabra)
 
+/** Unen las demás y no dicen qué se busca: «bancos de tarugo» es «bancos tarugo». */
+const DE_ENLACE = new Set('de del con para por en y el la los las un una unos unas'.split(' '))
+
 const indice = new Map(
   productos.map((producto) => {
     const categoria = categorias.find(({ id }) => id === producto.categoria)!
@@ -95,10 +98,13 @@ const indice = new Map(
   }),
 )
 
-/** Cada palabra buscada tiene que ser el principio de alguna del nombre, la marca o la categoría. */
+/** Cada palabra buscada, menos las de enlace, tiene que empezar alguna del nombre, la marca o la categoría. */
 function coincide(producto: Producto, texto: string) {
   if (!texto) return true
-  const buscadas = palabrasDe(texto).map(sinPlural)
+  const todas = palabrasDe(texto)
+  const conSentido = todas.filter((palabra) => !DE_ENLACE.has(palabra))
+  // Si solo hay palabras de enlace, se buscan: puede ser el principio de otra, como «la» o «de».
+  const buscadas = (conSentido.length > 0 ? conSentido : todas).map(sinPlural)
   return buscadas.length > 0 && buscadas.every((b) => indice.get(producto.id)!.some((p) => p.startsWith(b)))
 }
 
