@@ -302,6 +302,76 @@ test('en móvil los filtros empujan la lista, no la tapan, y se dejan pulsar con
   await expect(nombres(page).first()).toBeInViewport()
 })
 
+/**
+ * Durante 700 ms, fotograma a fotograma: lo más que se separa la marca amarilla de la fila de la cabecera
+ * y por cuántos sitios pasa a lo ancho.
+ */
+const seguirLaMarca = (page: Page) =>
+  page.evaluate(async () => {
+    let desvio = 0
+    const sitios = new Set<number>()
+    const fin = performance.now() + 700
+    while (performance.now() < fin) {
+      await new Promise(requestAnimationFrame)
+      const enlace = document.querySelector('header a[aria-current="page"]')
+      const marca = enlace?.querySelector('[class*="marca"]')
+      if (!enlace || !marca) continue
+      const { x, y } = marca.getBoundingClientRect()
+      sitios.add(Math.round(x))
+      desvio = Math.max(desvio, Math.abs(y - enlace.getBoundingClientRect().y))
+    }
+    return { desvio: Math.round(desvio), sitios: sitios.size }
+  })
+
+test('la marca de la cabecera se desliza entre enlaces y no se sale al moverse la página', async ({ page }) => {
+  await page.goto('/catalogo')
+  await page.waitForTimeout(600) // Que termine la primera llegada.
+
+  if (page.viewportSize()!.width < 1000) {
+    await abrirFiltros(page)
+    const ver = page.getByRole('button', { name: 'Ver 24 productos' })
+    await page.waitForTimeout(600)
+    await ver.scrollIntoViewIfNeeded()
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(100)
+    const alVer = seguirLaMarca(page)
+    await ver.tap()
+    expect((await alVer).desvio).toBeLessThanOrEqual(1)
+  }
+
+  for (const [destino, seDesliza] of [
+    ['Catálogo', false],
+    ['Deseos', true],
+    ['Catálogo', true],
+  ] as const) {
+    await page.evaluate(() => scrollTo(0, 500))
+    await page.waitForTimeout(100)
+    const alNavegar = seguirLaMarca(page)
+    await enCabecera(page, destino).click()
+    const { desvio, sitios } = await alNavegar
+    expect(desvio, `al pulsar ${destino}`).toBeLessThanOrEqual(1)
+    if (seDesliza) expect(sitios, `al pulsar ${destino}`).toBeGreaterThan(3)
+    else expect(sitios).toBe(1)
+  }
+
+  // La portada no tiene marca: al salir de ella aparece en su enlace, sin venir de ninguno.
+  await page.getByRole('link', { name: 'Magnesia, ir a la portada' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Carga la barra' })).toBeVisible()
+  const desdePortada = seguirLaMarca(page)
+  await enCabecera(page, 'Deseos').click()
+  expect(await desdePortada).toEqual({ desvio: 0, sitios: 1 })
+})
+
+test('con movimiento reducido la marca de la cabecera no se desliza', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/catalogo')
+  await expect(nombres(page)).toHaveCount(productos.length)
+  await enCabecera(page, 'Deseos').click({ trial: true })
+  const seguida = seguirLaMarca(page)
+  await enCabecera(page, 'Deseos').click()
+  // Los dos enlaces, y nada entre medias.
+  expect((await seguida).sitios).toBeLessThanOrEqual(2)
+})
+
 for (const ancho of [320, 375, 768, 1000, 1280]) {
   test(`cabe a ${ancho} px sin desplazamiento horizontal`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 800 })

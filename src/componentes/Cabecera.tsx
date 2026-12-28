@@ -1,15 +1,11 @@
-import { motion } from 'motion/react'
 import { NavLink, Link } from 'react-router'
-import { DISCO } from '../estilos/movimiento'
 import { useCarrito } from '../tienda/carrito'
 import { useDeseos } from '../tienda/deseos'
 import { rutas } from '../tienda/rutas'
 import { BarraCarrito } from './BarraCarrito'
 import estilos from './Cabecera.module.css'
 import { IconoGuardar } from './IconoGuardar'
-
-/** Se desliza de un enlace a otro al cambiar de página. */
-const Marca = () => <motion.span layoutId="marca-cabecera" className={estilos.marca} transition={DISCO} />
+import { MarcaEnlace } from './MarcaEnlace'
 
 function Contador({ valor, unidad, unidades }: { valor: number; unidad: string; unidades: string }) {
   return (
@@ -26,7 +22,7 @@ export function Cabecera() {
   const { unidades } = useCarrito()
   const guardados = useDeseos().length
   return (
-    <motion.header layoutRoot className={estilos.cabecera}>
+    <header className={estilos.cabecera}>
       <div className={`contenido ${estilos.fila}`}>
         <Link to={rutas.portada} className={estilos.logo} aria-label="Magnesia, ir a la portada">
           Magnesia
@@ -35,7 +31,7 @@ export function Cabecera() {
           <NavLink to={rutas.catalogo} className={estilos.enlace}>
             {({ isActive }) => (
               <>
-                {isActive && <Marca />}
+                {isActive && <MarcaEnlace className={estilos.marca} />}
                 <span>Catálogo</span>
               </>
             )}
@@ -43,7 +39,7 @@ export function Cabecera() {
           <NavLink to={rutas.deseos} className={estilos.enlace}>
             {({ isActive }) => (
               <>
-                {isActive && <Marca />}
+                {isActive && <MarcaEnlace className={estilos.marca} />}
                 <IconoGuardar relleno={guardados > 0} />
                 <span className={estilos.largo}>Deseos</span>{' '}
                 <Contador valor={guardados} unidad="producto" unidades="productos" />
@@ -53,7 +49,7 @@ export function Cabecera() {
           <NavLink to={rutas.carrito} className={estilos.enlace}>
             {({ isActive }) => (
               <>
-                {isActive && <Marca />}
+                {isActive && <MarcaEnlace className={estilos.marca} />}
                 <BarraCarrito unidades={unidades} />
                 <span className={estilos.largo}>Carrito</span>{' '}
                 <Contador valor={unidades} unidad="unidad" unidades="unidades" />
@@ -62,6 +58,6 @@ export function Cabecera() {
           </NavLink>
         </nav>
       </div>
-    </motion.header>
+    </header>
   )
 }
