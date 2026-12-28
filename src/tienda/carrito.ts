@@ -13,6 +13,10 @@ export type Linea = Articulo & {
   subtotal: number
 }
 
+/** «Disco olímpico de goma, 20 kg» */
+export const nombreDe = ({ producto, variante }: Articulo) =>
+  variante ? `${producto.nombre}, ${variante.nombre}` : producto.nombre
+
 export type Resultado =
   | { ok: true; cantidad: number }
   | { ok: false; motivo: 'agotado' | 'sin-existencias' | 'no-existe' | 'cantidad-no-valida' }
