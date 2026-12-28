@@ -6,7 +6,7 @@ import { ElegirCantidad } from '../../componentes/ElegirCantidad'
 import { sinRepetir, useFoco } from '../../componentes/foco'
 import { ImagenProducto } from '../../componentes/ImagenProducto'
 import { ASIENTA } from '../../estilos/movimiento'
-import { cambiarCantidad, type Linea } from '../../tienda/carrito'
+import { cambiarCantidad, nombreDe, type Linea } from '../../tienda/carrito'
 import { formatearPrecio } from '../../tienda/formato'
 import { rutas } from '../../tienda/rutas'
 import estilos from './Carrito.module.css'
@@ -33,9 +33,6 @@ export function FilaCarrito({ linea, quitada, enfocar, alQuitar, alDevolver }: P
     </AnimatePresence>
   )
 }
-
-const nombreDe = ({ producto, variante }: Linea) =>
-  variante ? `${producto.nombre}, ${variante.nombre}` : producto.nombre
 
 type PropsPuesta = Pick<Props, 'linea' | 'enfocar' | 'alQuitar'> & { ref?: Ref<HTMLElement> }
 

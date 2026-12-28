@@ -162,6 +162,7 @@ export const fichas = [
     descripcion:
       'Dos mancuernas pequeñas de hierro forradas de vinilo, que no resbala con el sudor. El peso indicado es el de cada una.',
     pesoKg: 2,
+    piezas: 2,
     medidas: '16 × 7 × 7 cm cada una',
     opcion: 'Peso',
     variantes: [

@@ -1,0 +1,379 @@
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e2);
+  padding-block: var(--e3);
+}
+
+.simulada {
+  justify-self: start;
+  max-width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--goma);
+  border-radius: var(--r-control);
+  background: var(--tiza);
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e3);
+  margin-top: var(--e2);
+}
+
+.pasos {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e3);
+}
+
+.apartado {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.apartado legend {
+  padding: 0 0 16px;
+}
+
+.cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.menor {
+  color: var(--goma-suave);
+  font-size: var(--t-menor);
+  line-height: 1.35;
+}
+
+/* ---------- Campos ---------- */
+
+.campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px 16px;
+}
+
+.campo {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.campo label {
+  justify-self: start;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.campo input {
+  width: 100%;
+  height: 48px;
+  padding-inline: 14px;
+  /* Al llevar el foco a un campo, su etiqueta no queda debajo de la cabecera. */
+  scroll-margin-top: 40px;
+  border: 2px solid var(--linea);
+  border-radius: var(--r-control);
+  background: var(--tiza);
+  color: var(--goma);
+  font: inherit;
+  transition: border-color var(--rapido);
+}
+
+.campo input:focus {
+  border-color: var(--goma);
+}
+
+.campo input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.campo > p {
+  min-height: 22px;
+}
+
+.error {
+  color: var(--error);
+  font-size: var(--t-menor);
+  font-weight: 650;
+  line-height: 1.35;
+  animation: rueda 260ms var(--asienta);
+}
+
+.error svg {
+  display: inline;
+  vertical-align: -2px;
+}
+
+/* ---------- Opciones ---------- */
+
+.opciones {
+  isolation: isolate;
+  display: grid;
+  gap: var(--e1);
+}
+
+.opcion {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 10px 14px;
+  border: 2px solid var(--linea);
+  border-radius: var(--r-control);
+  background: var(--tiza);
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    border-color var(--rapido),
+    color var(--rapido),
+    scale 160ms var(--asienta);
+}
+
+.opcion:active {
+  scale: 0.99;
+}
+
+.opcion > * {
+  z-index: 1;
+}
+
+.opcion > .elegida {
+  position: absolute;
+  z-index: 0;
+  inset: -2px;
+  border-radius: var(--r-control);
+  background: var(--goma);
+}
+
+.opcion .nombre,
+.opcion .menor {
+  display: block;
+  transition: color var(--rapido);
+}
+
+.opcion:has(:checked),
+.opcion:has(:checked) .menor {
+  color: var(--tiza);
+}
+
+/* Un disco visto de frente: el elegido se llena y deja el agujero. */
+.opcion input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid var(--linea);
+  border-radius: 50%;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    border-width 160ms var(--asienta),
+    border-color var(--rapido);
+}
+
+.opcion input:checked {
+  border-width: 8px;
+  border-color: var(--tiza);
+}
+
+.opcion:has(:focus-visible) {
+  outline: 3px solid var(--goma);
+  outline-offset: 3px;
+}
+
+.opcion input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.nombre {
+  font-weight: 650;
+}
+
+/* Lo que ocupan las tres opciones: al llegar no mueven lo de abajo. */
+.sinOpciones {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+  min-height: 232px;
+}
+
+/* ---------- Resumen ---------- */
+
+.lado {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+}
+
+.lineas li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  border-top: 1px solid var(--linea);
+  line-height: 1.3;
+}
+
+.lineas .menor {
+  display: block;
+}
+
+.miniatura {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: var(--r-control);
+}
+
+.importe {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cuenta {
+  display: grid;
+  gap: var(--e1);
+  margin: 0;
+  padding-top: 16px;
+  border-top: 2px solid var(--goma);
+}
+
+.cuenta > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+
+.cuenta dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.cuenta dd,
+.opcion .importe {
+  animation: rueda 260ms var(--asienta);
+}
+
+.cuenta .total dt {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.cuenta .total dd {
+  font: 800 2rem / 1.2 var(--titular);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rueda {
+  from {
+    opacity: 0.3;
+    translate: 0 8px;
+  }
+}
+
+.pago > .menor {
+  margin-top: 12px;
+}
+
+.pagar {
+  width: 100%;
+  min-height: 56px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pagar[aria-busy='true'] {
+  cursor: progress;
+}
+
+.disco {
+  animation: gira 900ms linear infinite;
+}
+
+@keyframes gira {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.aviso {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  scroll-margin-block: 24px;
+  border: 2px solid var(--error);
+  border-radius: var(--r-control);
+  background: var(--tiza);
+  line-height: 1.4;
+  animation: rueda 260ms var(--asienta);
+}
+
+.aviso svg {
+  margin-top: 4px;
+  color: var(--error);
+}
+
+/* ---------- Confirmación ---------- */
+
+.hecho {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 16px;
+}
+
+.numero strong {
+  display: block;
+  font: 800 clamp(1.625rem, 1.2rem + 2.2vw, 2.75rem) / 1.2 var(--titular);
+}
+
+/* ---------- Anchos ---------- */
+
+@media (hover: hover) {
+  .opcion:hover,
+  .campo input:hover:not([aria-invalid='true']) {
+    border-color: var(--goma);
+  }
+}
+
+@container (min-width: 520px) {
+  .campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .campo[data-campo='direccion'] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 960px) {
+  .columnas {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    column-gap: clamp(40px, 6vw, 96px);
+  }
+
+  .lado {
+    position: sticky;
+    top: calc(var(--cabecera) + var(--e2));
+    align-self: start;
+  }
+
+  /* Con muchas líneas no cabe en la pantalla: fijo, el botón solo se vería al llegar al final. */
+  .lado[data-largo] {
+    position: static;
+  }
+}

@@ -10,36 +10,6 @@
   box-shadow: none;
 }
 
-/* ---------- La barra ---------- */
-
-.barra {
-  position: relative;
-  width: min(100%, 720px);
-}
-
-/* Encima de la manga, que empieza en el 38 % y tiene un tope de 14 px. */
-.discos {
-  position: absolute;
-  inset: 8px 0 8px calc(38% + 16px);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 3px;
-  /* El disco que no cabe pasa a otra fila, fuera de la vista: nunca se ve uno cortado. */
-  overflow: hidden;
-}
-
-.discos > span {
-  display: grid;
-  align-items: center;
-  width: 14px;
-  height: 64px;
-}
-
-.discos > span > span {
-  border: 2px solid var(--goma);
-  border-radius: 4px;
-}
-
 /* ---------- Lista ---------- */
 
 .columnas {

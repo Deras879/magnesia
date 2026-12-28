@@ -10,4 +10,5 @@ export const rutas = {
   carrito: '/carrito',
   deseos: '/deseos',
   compra: '/compra',
+  pedido: '/compra/pedido',
 }

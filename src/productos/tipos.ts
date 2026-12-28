@@ -33,6 +33,8 @@ export type Producto = {
   precio: number
   descripcion: string
   pesoKg: number
+  /** Cuántas piezas van en una unidad, si `pesoKg` es el de cada una y no el de todas. */
+  piezas?: number
   medidas: string
   /** Con variantes, la suma de todas. */
   existencias: number

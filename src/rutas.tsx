@@ -5,6 +5,7 @@ import { Estructura } from './componentes/Estructura'
 import { Carrito } from './paginas/carrito/Carrito'
 import { Catalogo } from './paginas/catalogo/Catalogo'
 import { Compra } from './paginas/compra/Compra'
+import { Confirmacion } from './paginas/compra/Confirmacion'
 import { Deseos } from './paginas/deseos/Deseos'
 import { NoEncontrado } from './paginas/no-encontrado/NoEncontrado'
 import { Portada } from './paginas/portada/Portada'
@@ -44,6 +45,7 @@ export const definicionRutas: RouteObject[] = [
       { path: '/carrito', element: <Carrito /> },
       { path: '/deseos', element: <Deseos /> },
       { path: '/compra', element: <Compra /> },
+      { path: '/compra/pedido', element: <Confirmacion /> },
       { path: '*', element: <NoEncontrado /> },
     ],
   },

@@ -3,14 +3,15 @@ import { useSyncExternalStore } from 'react'
 /**
  * Un valor guardado en `localStorage` y compartido por toda la página y entre pestañas.
  * `validar` recibe lo que haya guardado, sea lo que sea, y devuelve siempre un valor útil.
+ * Con `() => sessionStorage` es solo de esta pestaña y se borra al cerrarla.
  */
-export function crearAlmacen<T>(clave: string, validar: (dato: unknown) => T) {
+export function crearAlmacen<T>(clave: string, validar: (dato: unknown) => T, donde: () => Storage = () => localStorage) {
   const oyentes = new Set<() => void>()
   let valor = leerGuardado()
 
   function leerGuardado(): T {
     try {
-      return validar(JSON.parse(localStorage.getItem(clave) ?? 'null'))
+      return validar(JSON.parse(donde().getItem(clave) ?? 'null'))
     } catch {
       // Texto que no es JSON, o navegador con el almacenamiento bloqueado.
       return validar(null)
@@ -35,7 +36,7 @@ export function crearAlmacen<T>(clave: string, validar: (dato: unknown) => T) {
   function guardar(nuevo: T) {
     valor = nuevo
     try {
-      localStorage.setItem(clave, JSON.stringify(nuevo))
+      donde().setItem(clave, JSON.stringify(nuevo))
     } catch {
       // Sin espacio o sin permiso: el cambio vale mientras la página siga abierta.
     }
