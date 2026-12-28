@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react'
-import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { Link } from 'react-router'
 import { ASIENTA } from '../../estilos/movimiento'
 import { devolverAlCarrito, quitarDelCarrito, useCarrito, type Linea } from '../../tienda/carrito'
@@ -10,6 +10,9 @@ import { BarraCargada } from './BarraCargada'
 import estilos from './Carrito.module.css'
 import { FilaCarrito } from './FilaCarrito'
 import { juntarFilas, sitioDe, type Quitada } from './filas'
+
+/** El foco está en algo que se está yendo. */
+const focoRetirado = () => Boolean(document.activeElement?.closest('[inert]'))
 
 export function Carrito() {
   useTitulo('Carrito')
@@ -27,12 +30,18 @@ export function Carrito() {
   const filas = juntarFilas(lineas, pendientes)
   const vacio = lineas.length === 0
 
-  // Si otra pestaña quita la fila que tenía el foco, se sigue desde el título y no desde el principio.
+  // Si desaparece lo que tenía el foco y nadie lo recoge, se sigue desde el título y no desde el principio.
+  // Pasa cuando el cambio viene de otra pestaña; aquí lo recogen «Deshacer» y «Quitar», cuyos efectos van antes.
+  // Se mira antes de pintar: después el navegador ya lo ha soltado y no se sabe si había algo enfocado.
+  const perdido = useRef(false)
+  useLayoutEffect(() => {
+    perdido.current = focoRetirado()
+  }, [lineas])
   useEffect(() => {
-    if (lineas === primeras) return
-    const activo = document.activeElement
-    if (activo === document.body || activo?.closest('[inert]')) titulo.current?.focus({ preventScroll: true })
-  }, [lineas, primeras])
+    if (!perdido.current) return
+    perdido.current = false
+    if (document.activeElement === document.body || focoRetirado()) titulo.current?.focus({ preventScroll: true })
+  }, [lineas])
 
   function quitar(linea: Linea) {
     const claves = filas.map((fila) => fila.linea.clave)

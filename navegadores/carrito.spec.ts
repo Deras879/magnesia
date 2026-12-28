@@ -202,14 +202,39 @@ test('lo que cambia en una pestaña aparece en la otra', async ({ page, context 
   await expect.poll(() => nombres(page)).toEqual([DISCO_20, DISCO_25, 'Barra Z'])
 })
 
+test('si el clic no enfoca el botón, como en Safari, cambiar la cantidad no mueve el foco', async ({ page, context }) => {
+  await abrirCon(page, TRES)
+  // Sin la acción de `mousedown`, el navegador no enfoca lo que se pulsa.
+  await page.evaluate(() => addEventListener('mousedown', (e) => e.preventDefault(), true))
+  const enfocado = () => page.evaluate(() => document.activeElement?.tagName)
+  await mas(page, 'Barra Z').click()
+  await expect(resumen(page)).toContainText('$663.00')
+  expect(await enfocado()).toBe('BODY')
+  await menos(page, 'Barra Z').click()
+  await expect(resumen(page)).toContainText('$584.00')
+  expect(await enfocado()).toBe('BODY')
+
+  // Tampoco si otra pestaña quita una línea que no tenía el foco.
+  const otra = await context.newPage()
+  await otra.goto('/carrito')
+  await quitar(otra, DISCO_20).click()
+  await expect(page.getByRole('article')).toHaveCount(2)
+  expect(await enfocado()).toBe('BODY')
+
+  await quitar(page, 'Barra Z').click()
+  await expect(deshacer(page, 'Barra Z')).toBeFocused()
+})
+
 test('si lo quitado vuelve desde otra pestaña, no se duplica ni se puede deshacer', async ({ page, context }) => {
   await abrirCon(page, [{ id: 'barra-z', cantidad: 2 }])
   await quitar(page, 'Barra Z').click()
+  await expect(deshacer(page, 'Barra Z')).toBeFocused()
   const otra = await context.newPage()
   await otra.goto('/producto/barra-z')
   await otra.getByRole('button', { name: 'Añadir al carrito: Barra Z' }).click()
   await expect(cantidad(page, 'Barra Z')).toHaveValue('1')
   await expect(deshacer(page, 'Barra Z')).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
 })
 
 test('cabe con todo el catálogo dentro, a cualquier ancho', async ({ page }) => {
