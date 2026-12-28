@@ -2,9 +2,9 @@ import { articuloDe, categorias, productos, varianteInicial, type CategoriaId, t
 
 export const ordenes = [
   { id: 'categoria', nombre: 'Por categoría' },
-  { id: 'precio-asc', nombre: 'Precio: de menor a mayor' },
-  { id: 'precio-desc', nombre: 'Precio: de mayor a menor' },
-  { id: 'nombre', nombre: 'Nombre: de la A a la Z' },
+  { id: 'precio-asc', nombre: 'Más baratos' },
+  { id: 'precio-desc', nombre: 'Más caros' },
+  { id: 'nombre', nombre: 'Nombre, de A a Z' },
 ] as const
 
 export type Orden = (typeof ordenes)[number]['id']
