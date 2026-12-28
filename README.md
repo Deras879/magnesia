@@ -1,17 +1,54 @@
 # Magnesia
 
-Tienda de material de gimnasio. Es un proyecto de demostración: la marca y los productos son inventados, no se vende nada y ni el pago ni el envío son reales.
+Tienda de material de gimnasio: discos, barras, mancuernas, pesas rusas, bancos y accesorios. Es un proyecto de demostración. La marca y los productos son inventados, y ni el pago ni el envío son reales.
 
-![Portada de Magnesia](docs/capturas/issue-1/portada-1280.png)
+![Portada de Magnesia, con una barra cargada con un disco por categoría](docs/capturas/issue-7/portada-1280.webp)
 
-## Desarrollo
+## Qué hace
+
+- Busca, filtra y ordena 24 productos en el catálogo. Lo elegido queda en la dirección, así que se puede compartir.
+- Enseña cada producto con sus pesos o tallas, su precio, sus medidas y las unidades que quedan.
+- Guarda un carrito y una lista de deseos que siguen ahí al recargar y se comparten entre pestañas.
+- Calcula el envío según el peso del pedido y simula el pago, que se puede aceptar o rechazar a propósito.
+- Funciona en móvil y en escritorio, solo con teclado y con movimiento reducido.
+
+| Catálogo | Ficha |
+|---|---|
+| ![Catálogo filtrado por discos y barras](docs/capturas/issue-7/catalogo-1280.webp) | ![Ficha de un disco con el peso de 25 kg elegido](docs/capturas/issue-7/ficha-1280.webp) |
+| **Carrito** | **Compra** |
+| ![Carrito con tres unidades y su total](docs/capturas/issue-7/carrito-1280.webp) | ![Compra con los datos de entrega y el resumen del pedido](docs/capturas/issue-7/compra-1280.webp) |
+
+En móvil:
+
+<p>
+  <img src="docs/capturas/issue-7/portada-375.webp" width="24%" alt="Portada en móvil">
+  <img src="docs/capturas/issue-7/catalogo-375.webp" width="24%" alt="Catálogo en móvil">
+  <img src="docs/capturas/issue-7/carrito-375.webp" width="24%" alt="Carrito en móvil">
+  <img src="docs/capturas/issue-7/hecho-375.webp" width="24%" alt="Pedido hecho en móvil">
+</p>
+
+## Qué es simulado
+
+| Parte | Qué pasa en realidad |
+|---|---|
+| Marcas, productos, precios y existencias | Inventados. Están escritos en `src/productos/datos.ts`, y las existencias no bajan al comprar |
+| Pago | No se cobra nada ni se pide ninguna tarjeta. En la compra se elige si se acepta o se rechaza |
+| Envío | El precio sale de una tabla inventada por tramos de peso. No se envía nada |
+| Pedido | No llega a ningún servidor ni manda correos. El resumen dura hasta cerrar la pestaña o hacer otro |
+| Datos de entrega | No salen del navegador ni se guardan en él. Se borran al recargar o al terminar el pedido |
+
+El carrito y la lista de deseos se guardan solo en el navegador de cada persona.
+
+## Arrancarla
 
 Hace falta Node 24.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
+
+Vite escribe en la terminal la dirección que hay que abrir. Para ver la versión que se publicaría: `npm run build` y `npm run preview`.
 
 Antes de subir un cambio tienen que pasar `npm run lint`, `npm test`, `npm run build` y `npm run test:navegadores`.
 
@@ -25,24 +62,24 @@ src/
   productos/      datos, categorías y dibujos
   tienda/         carrito, deseos, direcciones y formato de precios
   estilos/        valores comunes de color, letra, espacio y movimiento
-navegadores/      pruebas de navegador, un archivo por página
+navegadores/      pruebas de navegador
 ```
 
 La identidad visual y cómo hacer una página que encaje están en [DESIGN.md](DESIGN.md).
 
 ### Páginas
 
-| Dirección | Carpeta | Estado |
-|---|---|---|
-| `/` | `portada` | terminada |
-| `/catalogo`, `/catalogo?categoria=discos` | `catalogo` | terminada |
-| `/producto/:id`, `/producto/disco-tecnico?variante=5kg` | `producto` | terminada |
-| `/carrito` | `carrito` | terminada |
-| `/deseos` | `deseos` | terminada |
-| `/compra`, `/compra/pedido` | `compra` | terminada |
-| cualquier otra | `no-encontrado` | terminada |
+| Dirección | Carpeta |
+|---|---|
+| `/` | `portada` |
+| `/catalogo`, `/catalogo?categoria=discos` | `catalogo` |
+| `/producto/:id`, `/producto/disco-tecnico?variante=5kg` | `producto` |
+| `/carrito` | `carrito` |
+| `/deseos` | `deseos` |
+| `/compra`, `/compra/pedido` | `compra` |
+| cualquier otra | `no-encontrado` |
 
-Todas las rutas existen ya. Para terminar una página basta con cambiar su carpeta y su archivo de pruebas, sin tocar `src/rutas.tsx`. Los enlaces se hacen con `rutas` (`src/tienda/rutas.ts`). `Producto` recibe el producto ya buscado; si no existe, la ruta muestra «no encontrado».
+Los enlaces se hacen con `rutas` (`src/tienda/rutas.ts`). `Producto` recibe el producto ya buscado; si no existe, la ruta muestra «no encontrado».
 
 Es una aplicación de una sola página: al publicarla, el servidor tiene que responder con `index.html` en cualquier dirección que no sea un archivo. `npm run dev` y `npm run preview` ya lo hacen.
 
@@ -70,7 +107,7 @@ La cantidad no pasa de las existencias menos lo que ya hay en el carrito. `src/c
 
 Lo quitado deja en su sitio un «Deshacer» que dura hasta salir de la página o recargarla. `src/tienda/filas.ts` lo intercala con lo que sigue en el carrito y calcula a qué posición vuelve, también si se han quitado varios. Solo aparece en la pestaña donde se quitó; en las demás la línea desaparece.
 
-### Página de lista de deseos
+### Página de deseos
 
 Enseña primero lo último que se guardó. La lista guarda productos, sin variante: en los que tienen, hay que elegirla antes de pasarlos al carrito, y esa elección dura hasta salir de la página. Mientras no se elige, el precio es el más bajo de las que se pueden comprar y las existencias son la suma.
 
@@ -92,7 +129,7 @@ Es una simulación: no se cobra ni se envía nada y no hay ningún campo de tarj
 
 Un tramo incluye su límite: 20 kg pagan el de 5 a 20. El peso se redondea al gramo antes de buscarlo.
 
-Los datos de entrega están solo en memoria. Se conservan si se sale a cambiar el carrito y se vuelve, y se borran al recargar o al terminar. El pedido terminado, sin esos datos, se guarda en `sessionStorage` (`magnesia:pedido`) para poder recargar `/compra/pedido`; dura hasta cerrar la pestaña o hacer otro. El carrito se vacía solo si el pago se acepta. Las existencias no bajan al comprar.
+Los datos de entrega y el envío y el pago elegidos están solo en memoria. Se conservan si se sale a cambiar el carrito y se vuelve, y se borran al recargar o al terminar. El pedido terminado, sin los datos de entrega, se guarda en `sessionStorage` (`magnesia:pedido`) para poder recargar `/compra/pedido`; dura hasta cerrar la pestaña o hacer otro. El carrito se vacía solo si el pago se acepta. Las existencias no bajan al comprar.
 
 ### Productos
 
@@ -118,7 +155,7 @@ Se guardan en `localStorage` (`magnesia:carrito` y `magnesia:deseos`) solo con i
 - `npm test`: datos y lógica, con Vitest. Son los `*.test.ts` de `src/`.
 - `npm run test:navegadores`: la tienda compilada, con Playwright en Chromium, a 1280 y a 375 px. Son los `*.spec.ts` de `navegadores/`. La primera vez hay que instalar el navegador con `npx playwright install chromium`.
 
-Cada página tiene su archivo en `navegadores/`; lo que comparten todas se prueba en `estructura.spec.ts` y las ayudas están en `comun.ts`. En los PR, `ci.yml` pasa lint, tests y build, y `navegadores.yml` las pruebas de navegador.
+Cada página tiene su archivo en `navegadores/`. `recorrido.spec.ts` usa la tienda de principio a fin, también solo con teclado, y sigue todos los enlaces; lo que comparten las páginas se prueba en `estructura.spec.ts`. Las ayudas están en `comun.ts`: importa de ahí `test`, que además falla si algo escribe un error o un aviso en la consola. En los PR, `ci.yml` pasa lint, tests y build, y `navegadores.yml` las pruebas de navegador.
 
 ## Convenciones
 
