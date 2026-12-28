@@ -37,7 +37,7 @@ La identidad visual y cómo hacer una página que encaje están en [DESIGN.md](D
 | `/` | `portada` | terminada |
 | `/catalogo`, `/catalogo?categoria=discos` | `catalogo` | terminada |
 | `/producto/:id`, `/producto/disco-tecnico?variante=5kg` | `producto` | terminada |
-| `/carrito` | `carrito` | provisional |
+| `/carrito` | `carrito` | terminada |
 | `/deseos` | `deseos` | provisional |
 | `/compra` | `compra` | provisional |
 | cualquier otra | `no-encontrado` | terminada |
@@ -64,7 +64,11 @@ Un valor que no existe se ignora. En un producto con variantes, el precio y las 
 
 La variante elegida está en la dirección, en `variante`. Si falta o no existe, se enseña la primera que se puede comprar. Las tarjetas enlazan con la que tengan elegida: `rutas.producto(id, variante)`.
 
-La cantidad no pasa de las existencias menos lo que ya hay en el carrito. `src/paginas/producto/cantidad.ts` calcula ese tope y la frase que lo explica.
+La cantidad no pasa de las existencias menos lo que ya hay en el carrito. `src/componentes/cantidad.ts` calcula ese tope y la frase que lo explica, y lo usa también el carrito.
+
+### Página de carrito
+
+Lo quitado deja en su sitio un «Deshacer» que dura hasta salir de la página o recargarla. `src/paginas/carrito/filas.ts` lo intercala con lo que sigue en el carrito y calcula a qué posición vuelve, también si se han quitado varios. Solo aparece en la pestaña donde se quitó; en las demás la línea desaparece.
 
 ### Productos
 
@@ -79,7 +83,7 @@ Para añadir uno, escribe su ficha en `datos.ts` y su dibujo, con el mismo ident
 | Para | Usa |
 |---|---|
 | leer el carrito | `useCarrito()`: `lineas`, `unidades` y `total` en céntimos |
-| cambiarlo | `anadirAlCarrito`, `cambiarCantidad`, `quitarDelCarrito`, `vaciarCarrito` |
+| cambiarlo | `anadirAlCarrito`, `cambiarCantidad`, `quitarDelCarrito`, `devolverAlCarrito`, `vaciarCarrito` |
 | leer los deseos | `useDeseos()`, `useEnDeseos(id)` |
 | cambiarlos | `guardarDeseo`, `quitarDeseo` |
 

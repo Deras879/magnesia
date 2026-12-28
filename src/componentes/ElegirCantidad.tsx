@@ -1,24 +1,30 @@
 import { motion, useAnimationControls } from 'motion/react'
 import { useId, useState } from 'react'
-import { SACUDIDA } from '../../estilos/movimiento'
+import { SACUDIDA } from '../estilos/movimiento'
 import { ajustarCantidad } from './cantidad'
-import estilos from './Producto.module.css'
+import estilos from './ElegirCantidad.module.css'
 
 type Props = {
   /** Lo que se ha pedido, quepa o no. `null` mientras el campo está vacío. */
   pedida: number | null
   existencias: number
-  llevas: number
+  /** Las que ya están en el carrito y no se pueden volver a pedir. */
+  llevas?: number
+  /** A lo que vuelve el campo si se deja vacío. */
+  siVacia?: number
+  /** De qué producto es, para los lectores de pantalla, si hay varias en la página. */
+  de?: string
   alPedir: (cantidad: number | null) => void
 }
 
 /** Nunca enseña más de lo que se puede añadir. Si se pide más, se queda en el tope y dice por qué. */
-export function ElegirCantidad({ pedida, existencias, llevas, alPedir }: Props) {
-  const { cantidad, tope, motivo } = ajustarCantidad(pedida, existencias, llevas)
+export function ElegirCantidad({ pedida, existencias, llevas = 0, siVacia = 1, de, alPedir }: Props) {
+  const { cantidad, tope, motivo } = ajustarCantidad(pedida ?? siVacia, existencias, llevas)
   const [conBoton, setConBoton] = useState(false)
   const mover = useAnimationControls()
   const idCampo = useId()
   const idMotivo = useId()
+  const cual = de ? `: ${de}` : ''
 
   function pedir(nueva: number | null, boton = false) {
     setConBoton(boton)
@@ -31,7 +37,7 @@ export function ElegirCantidad({ pedida, existencias, llevas, alPedir }: Props) 
       <motion.div className={estilos.cantidad} animate={mover}>
         <button
           type="button"
-          aria-label="Quitar una"
+          aria-label={`Quitar una${cual}`}
           aria-disabled={cantidad <= 1 || undefined}
           onClick={() => pedir(cantidad - 1, true)}
         >
@@ -40,7 +46,7 @@ export function ElegirCantidad({ pedida, existencias, llevas, alPedir }: Props) 
           </svg>
         </button>
         <label htmlFor={idCampo} className="solo-lector">
-          Cantidad
+          Cantidad{cual}
         </label>
         <input
           id={idCampo}
@@ -59,7 +65,7 @@ export function ElegirCantidad({ pedida, existencias, llevas, alPedir }: Props) 
             const cifras = e.target.value.replace(/\D/g, '')
             pedir(cifras === '' ? null : Number(cifras))
           }}
-          onBlur={() => pedida === null && alPedir(1)}
+          onBlur={() => pedida === null && alPedir(siVacia)}
           onKeyDown={(e) => {
             if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return
             e.preventDefault()
@@ -68,7 +74,7 @@ export function ElegirCantidad({ pedida, existencias, llevas, alPedir }: Props) 
         />
         <button
           type="button"
-          aria-label="Poner una más"
+          aria-label={`Poner una más${cual}`}
           aria-disabled={cantidad >= tope || undefined}
           onClick={() => pedir(cantidad + 1, true)}
         >

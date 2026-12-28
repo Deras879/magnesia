@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
+import { ajustarCantidad } from '../../componentes/cantidad'
 import { buscarProducto } from '../../productos'
-import { ajustarCantidad } from './cantidad'
 import { leerVariante } from './variante'
 
 test.each([

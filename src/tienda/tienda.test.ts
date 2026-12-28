@@ -4,6 +4,7 @@ import {
   anadirAlCarrito,
   calcularCarrito,
   cambiarCantidad,
+  devolverAlCarrito,
   quitarDelCarrito,
   vaciarCarrito,
 } from './carrito'
@@ -63,6 +64,18 @@ test('cambia la cantidad, quita y vacía', () => {
   expect(carrito().lineas.map((l) => l.clave)).toEqual(['banco-plano'])
   vaciarCarrito()
   expect(carrito()).toEqual({ lineas: [], unidades: 0, total: 0 })
+})
+
+test('lo devuelto vuelve a su sitio con su cantidad, y no pisa lo que ya está', () => {
+  anadirAlCarrito('disco-olimpico-goma', '20kg', 2)
+  anadirAlCarrito('disco-olimpico-goma', '25kg', 3)
+  anadirAlCarrito('comba-cable')
+  const antes = almacenCarrito.leer()
+  quitarDelCarrito('disco-olimpico-goma', '25kg')
+  devolverAlCarrito({ id: 'disco-olimpico-goma', variante: '25kg', cantidad: 3 }, 1)
+  expect(almacenCarrito.leer()).toEqual(antes)
+  devolverAlCarrito({ id: 'disco-olimpico-goma', variante: '25kg', cantidad: 1 }, 0)
+  expect(almacenCarrito.leer()).toEqual(antes)
 })
 
 test('persiste el carrito y los deseos', () => {

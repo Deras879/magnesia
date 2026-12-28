@@ -56,6 +56,9 @@ Las cosas corren por la barra: entran de lado, frenan y topan.
 | No se puede | sacudida corta y una frase que dice por qué | `SACUDIDA` |
 | Llegar a una ficha | el dibujo entra por la derecha sobre su color, que no se mueve | 0,5 s, `ASIENTA` |
 | Cambiar de variante | en la ficha, la marca corre por la barra hasta la elegida; el precio, el peso y las medidas nuevos suben a su sitio | `DISCO` y 0,26 s |
+| Llegar al carrito | los discos, uno por unidad, corren por la barra hasta el tope | `DISCO`, 50 ms entre uno y otro |
+| Quitar del carrito | la línea sale por la derecha y sus discos dejan la barra; «Deshacer» ocupa su sitio y lo de abajo sube | 0,18 s y 0,28 s, `ASIENTA` |
+| Deshacer | la línea y sus discos vuelven por donde salieron | 0,28 s, `ASIENTA`, y `DISCO` |
 | Pulsar | el botón se hunde al 97 % | 0,16 s |
 
 - Mueve solo `transform`, `translate`, `scale`, `opacity` y `clip-path`. La excepción es un panel que se despliega, con `grid-template-rows` de `0fr` a `1fr`, porque tiene que empujar lo de abajo. Para grupos usa `turno()`: todo ha empezado antes de 0,45 s.
@@ -95,6 +98,7 @@ Hablamos como quien atiende la tienda y entrena: de tú, con frases cortas y dat
 | `RejillaProductos`, `TarjetaProducto` | listas de productos. Si la lista cambia, la rejilla mueve las tarjetas |
 | `ImagenProducto` | la imagen, a cualquier tamaño |
 | `BotonCarrito` | añadir, con existencias y avisos incluidos. Sobre fondo oscuro, define `--estado` y `--estado-error` en el contenedor |
+| `ElegirCantidad` | cantidad con tope y motivo. Si hay varias en la página, `de` dice de qué producto es cada una |
 | `BotonGuardar` | lista de deseos, con texto o `soloIcono` |
 | `Aviso` | página vacía, con error o provisional |
 | `BarraVacia` | la barra sin cargar, para un hueco vacío dentro de una página |
