@@ -169,7 +169,7 @@ function Guardado({ deseo: { producto }, elegida, enfocar, alElegir, alPasar, al
         <button
           ref={botonQuitar}
           type="button"
-          className={estilos.quitar}
+          className={`boton-texto ${estilos.quitar}`}
           aria-label={`Quitar de la lista: ${producto.nombre}`}
           onKeyDown={sinRepetir}
           onClick={(e) => {

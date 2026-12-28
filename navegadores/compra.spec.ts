@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 import { productos } from '../src/productos'
-import { comprobarRuta, enCabecera, sinDesplazamientoHorizontal } from './comun'
+import { comprobarRuta, enCabecera, sinDesplazamientoHorizontal, test } from './comun'
 
 type Guardada = { id: string; variante?: string; cantidad: number }
 
@@ -231,9 +231,11 @@ test('el envío y el total cambian al cruzar un tramo de peso', async ({ page })
   await expect(pagar(page)).toHaveText('Pagar $125.00')
 })
 
-test('salir a cambiar el carrito y volver conserva lo escrito, y salir a mitad del pago no compra', async ({ page }) => {
+test('salir a cambiar el carrito y volver conserva lo escrito y lo elegido, y salir a mitad del pago no compra', async ({ page }) => {
   await abrirCon(page, PEDIDO)
   await rellenar(page)
+  await page.getByRole('radio', { name: /^Rápido/ }).check()
+  await page.getByRole('radio', { name: /^Pago rechazado/ }).check()
   await pagar(page).click()
   await enCabecera(page, 'Carrito 3 unidades').click()
   await page.waitForTimeout(1200) // Más de lo que tarda el pago.
@@ -241,6 +243,10 @@ test('salir a cambiar el carrito y volver conserva lo escrito, y salir a mitad d
   await expect(enCabecera(page, 'Carrito 3 unidades')).toBeVisible()
   await page.getByRole('link', { name: 'Ir a la compra' }).click()
   await conservaLoEscrito(page)
+  await expect(page.getByRole('radio', { name: /^Rápido/ })).toBeChecked()
+  await expect(page.getByRole('radio', { name: /^Pago rechazado/ })).toBeChecked()
+  // $297 y $79.
+  await expect(pagar(page)).toHaveText('Pagar $376.00')
 })
 
 test('si el carrito cambia desde otra pestaña mientras se paga, no se hace el pedido', async ({ page, context }) => {

@@ -9,7 +9,6 @@ export type CategoriaId =
 export type Categoria = {
   id: CategoriaId
   nombre: string
-  descripcion: string
 }
 
 export type Variante = {

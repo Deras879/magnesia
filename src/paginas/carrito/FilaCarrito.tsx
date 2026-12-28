@@ -86,7 +86,7 @@ function Puesta({ linea, enfocar, alQuitar, ref }: PropsPuesta) {
         <button
           ref={botonQuitar}
           type="button"
-          className={estilos.quitar}
+          className={`boton-texto ${estilos.quitar}`}
           aria-label={`Quitar del carrito: ${nombre}`}
           onKeyDown={sinRepetir}
           onClick={alQuitar}

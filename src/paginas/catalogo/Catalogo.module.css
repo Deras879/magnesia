@@ -424,23 +424,6 @@
   scale: 0.97;
 }
 
-.quitarTodos {
-  min-height: 44px;
-  padding: 6px 0;
-  border: 0;
-  background: none;
-  font-weight: 650;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.vacio {
-  display: grid;
-  gap: var(--e2);
-  padding-top: 16px;
-  font-size: 1.1875rem;
-}
-
 /* Ocupa el sitio de las tarjetas, que tardan 140 ms en desvanecerse: entra cuando ya no están. */
 .vacio[data-espera] {
   animation: releva 280ms 160ms var(--asienta) backwards;
@@ -453,22 +436,7 @@
   }
 }
 
-.vacio h2 {
-  overflow-wrap: anywhere;
-}
-
-.salidas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  font-size: var(--t-base);
-}
-
-.salidas > button {
-  max-width: 100%;
-}
-
-.salidas > button > span {
+.salida {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -484,10 +452,6 @@
   .borrar:hover,
   .ficha:hover {
     background: var(--amarillo);
-  }
-
-  .quitarTodos:hover {
-    text-decoration-thickness: 3px;
   }
 
   .rango input::-webkit-slider-thumb:hover {
@@ -563,7 +527,7 @@
   }
 
   /* La barra viene de fuera de la pantalla: que no pase por debajo de los filtros. */
-  .hueco {
-    overflow: clip;
+  .vacio {
+    --recorte: clip;
   }
 }

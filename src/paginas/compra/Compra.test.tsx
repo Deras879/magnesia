@@ -19,12 +19,14 @@ beforeEach(() => {
   almacenPedido.recargar()
   anadirAlCarrito('barra-z')
   guardarBorrador({
-    nombre: 'Ana Ruiz',
-    correo: 'ana@ejemplo.com',
-    direccion: 'Calle Mayor 3',
-    ciudad: 'Oviedo',
-    postal: '33001',
-    pais: 'España',
+    entrega: {
+      nombre: 'Ana Ruiz',
+      correo: 'ana@ejemplo.com',
+      direccion: 'Calle Mayor 3',
+      ciudad: 'Oviedo',
+      postal: '33001',
+      pais: 'España',
+    },
   })
   Element.prototype.scrollIntoView = vi.fn()
   const rutas = [

@@ -160,20 +160,6 @@
 
 .quitar {
   grid-area: 2 / 3;
-  min-width: 48px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-control);
-  background: transparent;
-  font-weight: 650;
-  text-decoration: underline 1px;
-  text-underline-offset: 0.2em;
-  transition: scale 160ms var(--asienta);
-}
-
-.quitar:active {
-  scale: 0.97;
 }
 
 .retirado {
@@ -295,16 +281,6 @@
 
 /* ---------- Vacía ---------- */
 
-.vacia {
-  display: grid;
-  justify-items: start;
-  gap: 16px;
-}
-
-.vacia p {
-  font-size: 1.1875rem;
-}
-
 /* Se ha vaciado con la página abierta: llega. Si ya estaba vacía, entra con la página. */
 .vacia[data-sube] {
   animation: sube 280ms var(--asienta);
@@ -317,10 +293,6 @@
 }
 
 @media (hover: hover) {
-  .quitar:hover {
-    text-decoration-thickness: 3px;
-  }
-
   .selector select:hover:not([aria-invalid]) {
     border-color: var(--goma);
   }

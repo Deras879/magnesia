@@ -21,8 +21,8 @@ export function DatosEntrega({ entrega, errores, revisar, bloqueada, alCambiar }
       <div className={estilos.cuerpo}>
         <h2 id={`${base}titulo`}>Entrega</h2>
         <p>
-          Hacen falta todos los datos, y puedes inventártelos. No salen de tu navegador y se borran al terminar el
-          pedido.
+          Hacen falta todos los datos, y puedes inventártelos. No salen de tu navegador, y se borran al recargar la
+          página o al terminar el pedido.
         </p>
         <div className={estilos.campos}>
           {campos.map(({ id, etiqueta, ayuda, atributos }) => {

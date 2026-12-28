@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test'
-import { sinDesplazamientoHorizontal } from './comun'
+import { expect } from '@playwright/test'
+import { sinDesplazamientoHorizontal, test } from './comun'
 
 for (const direccion of ['/esto-no-existe', '/catalogo/discos', '/producto']) {
   test(`${direccion} muestra «no encontrado»`, async ({ page }) => {

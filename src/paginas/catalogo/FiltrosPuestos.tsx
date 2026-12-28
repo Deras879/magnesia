@@ -45,7 +45,7 @@ export function FiltrosPuestos({ puestos, alQuitar, alQuitarTodos, alVaciar }: P
         ))}
         {puestos.length > 1 && (
           <Hueco key="todos">
-            <button type="button" className={estilos.quitarTodos} onClick={alQuitarTodos}>
+            <button type="button" className="boton-texto" onClick={alQuitarTodos}>
               Quitar todos
             </button>
           </Hueco>

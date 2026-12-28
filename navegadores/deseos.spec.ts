@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 import { productos } from '../src/productos'
-import { comprobarRuta, enCabecera, sinDesplazamientoHorizontal } from './comun'
+import { comprobarRuta, enCabecera, sinDesplazamientoHorizontal, test } from './comun'
 
 type Guardada = { id: string; variante?: string; cantidad: number }
 
@@ -21,7 +21,7 @@ async function abrirCon(page: Page, deseos: string[], carrito: Guardada[] = []) 
     [JSON.stringify(deseos), JSON.stringify(carrito)],
   )
   await page.goto('/deseos')
-  await expect(page.getByRole('heading', { level: 1, name: 'Lista de deseos' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Deseos' })).toBeVisible()
 }
 
 const fila = (page: Page, nombre: string) => page.getByRole('article', { name: nombre, exact: true })
@@ -39,7 +39,7 @@ const guardado = (page: Page, clave: 'deseos' | 'carrito') =>
 const otroGesto = (page: Page) => page.waitForTimeout(600)
 
 test('se entra, se recarga y se vuelve', async ({ page }) => {
-  await comprobarRuta(page, '/deseos', 'Lista de deseos')
+  await comprobarRuta(page, '/deseos', 'Deseos')
 })
 
 test('lo guardado en la portada, el catálogo y una ficha está en la lista, lo último primero, y sigue al recargar', async ({

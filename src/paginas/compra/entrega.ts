@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from 'react'
+import type { Prueba } from './pago'
 
 export type CampoId = 'nombre' | 'correo' | 'direccion' | 'ciudad' | 'postal' | 'pais'
 export type Entrega = Record<CampoId, string>
@@ -70,13 +71,24 @@ export function revisarEntrega(entrega: Entrega) {
   return errores
 }
 
-/**
- * Lo escrito, por si se sale a cambiar el carrito y se vuelve. Solo en memoria: no se guarda en el navegador ni se
- * envía, y se borra al recargar o al terminar el pedido.
- */
-let borrador = vacia
-export const leerBorrador = () => borrador
-export function guardarBorrador(entrega: Entrega) {
-  borrador = entrega
+type Borrador = {
+  entrega: Entrega
+  /** Sin elegir, el primero de los que haya. */
+  envioId?: string
+  prueba: Prueba
 }
-export const olvidarBorrador = () => guardarBorrador(vacia)
+
+const nuevo: Borrador = { entrega: vacia, prueba: 'aceptado' }
+
+/**
+ * Lo escrito y lo elegido, por si se sale a cambiar el carrito y se vuelve. Solo en memoria: no se guarda en el
+ * navegador ni se envía, y se borra al recargar o al terminar el pedido.
+ */
+let borrador = nuevo
+export const leerBorrador = () => borrador
+export function guardarBorrador(cambio: Partial<Borrador>) {
+  borrador = { ...borrador, ...cambio }
+}
+export function olvidarBorrador() {
+  borrador = nuevo
+}
