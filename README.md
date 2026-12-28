@@ -36,7 +36,7 @@ La identidad visual y cómo hacer una página que encaje están en [DESIGN.md](D
 |---|---|---|
 | `/` | `portada` | terminada |
 | `/catalogo`, `/catalogo?categoria=discos` | `catalogo` | terminada |
-| `/producto/:id` | `producto` | provisional |
+| `/producto/:id`, `/producto/disco-tecnico?variante=5kg` | `producto` | terminada |
 | `/carrito` | `carrito` | provisional |
 | `/deseos` | `deseos` | provisional |
 | `/compra` | `compra` | provisional |
@@ -59,6 +59,12 @@ Lo que se elige está en la dirección y en ningún otro sitio. `src/paginas/cat
 | `orden` | `precio-asc`, `precio-desc` o `nombre`; sin él, por categoría |
 
 Un valor que no existe se ignora. En un producto con variantes, el precio y las existencias se miran en cada una: sale si alguna cumple las dos cosas, y la tarjeta se abre con esa variante. El orden por precio usa el que enseña la tarjeta.
+
+### Ficha de producto
+
+La variante elegida está en la dirección, en `variante`. Si falta o no existe, se enseña la primera que se puede comprar. Las tarjetas enlazan con la que tengan elegida: `rutas.producto(id, variante)`.
+
+La cantidad no pasa de las existencias menos lo que ya hay en el carrito. `src/paginas/producto/cantidad.ts` calcula ese tope y la frase que lo explica.
 
 ### Productos
 
