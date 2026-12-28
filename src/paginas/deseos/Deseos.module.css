@@ -1,0 +1,336 @@
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e2);
+  padding-block: var(--e3);
+}
+
+.encabezado {
+  display: grid;
+  gap: 12px;
+}
+
+/* Recibe el foco si desaparece lo que lo tenía, pero no es un control. */
+.encabezado h1:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ---------- Lista ---------- */
+
+.lista {
+  position: relative;
+  container-type: inline-size;
+  border-top: 1px solid var(--linea);
+}
+
+.lista > li {
+  position: relative;
+  border-bottom: 1px solid var(--linea);
+}
+
+/* En móvil, imagen y datos arriba y los controles debajo, a todo el ancho. */
+.guardado {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  padding-block: 20px 12px;
+}
+
+.marco {
+  align-self: start;
+  overflow: hidden;
+  border-radius: var(--r-imagen);
+}
+
+.marco svg {
+  transition: scale 280ms var(--asienta);
+}
+
+/* Agotado pierde el color de su categoría. */
+.guardado[data-agotado] .marco {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.datos {
+  align-self: center;
+  display: grid;
+  gap: 8px;
+  color: var(--goma-suave);
+}
+
+.nombre {
+  color: var(--goma);
+  font: 700 1.1875rem / 1.2 var(--texto);
+  letter-spacing: normal;
+}
+
+.nombre a {
+  /* Más sitio para el dedo sin separar las líneas. */
+  display: inline-block;
+  padding-block: 6px;
+  text-decoration-color: var(--linea);
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--rapido);
+}
+
+.precio {
+  color: var(--goma);
+  font: 800 var(--t-dato) / 1.1 var(--titular);
+  font-variant-numeric: tabular-nums;
+  animation: rueda 260ms var(--asienta);
+}
+
+.precio span {
+  color: var(--goma-suave);
+  font: 450 var(--t-base) / 1 var(--texto);
+}
+
+@keyframes rueda {
+  from {
+    opacity: 0.3;
+    translate: 0 8px;
+  }
+}
+
+.controles {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+  gap: 4px 12px;
+}
+
+.selector {
+  position: relative;
+  grid-area: 1 / 1;
+}
+
+.selector select {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 32px 8px 12px;
+  border: 2px solid var(--linea);
+  border-radius: var(--r-control);
+  background: var(--tiza);
+  appearance: none;
+  text-overflow: ellipsis;
+  transition: border-color var(--rapido);
+}
+
+.selector select[aria-invalid] {
+  border-color: var(--error);
+}
+
+.selector::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 6px);
+  right: 14px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--goma);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+.pasar {
+  grid-area: 1 / 2 / auto / -1;
+  padding-inline: 12px;
+}
+
+.pasar:first-child {
+  grid-column: 1 / -1;
+}
+
+.estado {
+  grid-area: 2 / 1 / auto / 3;
+  align-self: center;
+  color: var(--goma-suave);
+  font-size: var(--t-menor);
+  line-height: 1.35;
+}
+
+.estado[data-rechazado] {
+  color: var(--error);
+  font-weight: 650;
+}
+
+.quitar {
+  grid-area: 2 / 3;
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  font-weight: 650;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+  transition: scale 160ms var(--asienta);
+}
+
+.quitar:active {
+  scale: 0.97;
+}
+
+.retirado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding-block: 12px;
+  color: var(--goma-suave);
+}
+
+.retirado :is(a, button) {
+  flex: none;
+}
+
+/* A 320 px, para que «Pasar al carrito» quepa en una línea. */
+@container (max-width: 325px) {
+  .controles {
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+
+  .pasar {
+    padding-inline: 4px;
+  }
+
+  .selector select {
+    padding-right: 26px;
+  }
+
+  .selector::after {
+    right: 11px;
+  }
+}
+
+/* Tableta: los controles, a la derecha de la imagen. */
+@container (min-width: 560px) {
+  .guardado {
+    grid-template-columns: 148px minmax(0, 1fr);
+    column-gap: var(--e2);
+    padding-block: 20px;
+  }
+
+  .marco {
+    grid-row: 1 / 3;
+  }
+
+  .datos {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--e2);
+  }
+
+  .precio {
+    /* A la altura del nombre. */
+    padding-top: 6px;
+  }
+
+  .controles {
+    grid-column: 2;
+    grid-template-columns: 9.5rem minmax(0, 12rem) minmax(auto, 1fr);
+  }
+
+  .pasar,
+  .pasar:first-child {
+    grid-column: 2;
+  }
+
+  .pasar:first-child {
+    grid-column: 1 / 3;
+  }
+
+  .quitar {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+
+  .estado {
+    grid-area: 2 / 1 / auto / -1;
+    min-height: 1.35em;
+  }
+}
+
+/* Escritorio: todo en una línea, con los precios y los controles en columna de una fila a otra. */
+@container (min-width: 960px) {
+  .guardado {
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .marco {
+    grid-row: 1;
+  }
+
+  .datos {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    align-items: center;
+  }
+
+  .precio {
+    padding: 0;
+  }
+
+  .controles {
+    grid-column: 3;
+    grid-template-columns: 9.5rem 14rem 4rem;
+    /* Lo que ocupa el estado, para que los controles queden a media altura. */
+    padding-top: 24px;
+  }
+
+  .pasar:first-child {
+    grid-column: 2;
+  }
+
+  .estado {
+    grid-area: 2 / 2 / auto / -1;
+  }
+}
+
+/* ---------- Vacía ---------- */
+
+.vacia {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.vacia p {
+  font-size: 1.1875rem;
+}
+
+/* Se ha vaciado con la página abierta: llega. Si ya estaba vacía, entra con la página. */
+.vacia[data-sube] {
+  animation: sube 280ms var(--asienta);
+}
+
+@keyframes sube {
+  from {
+    translate: 0 14px;
+  }
+}
+
+@media (hover: hover) {
+  .quitar:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .selector select:hover:not([aria-invalid]) {
+    border-color: var(--goma);
+  }
+
+  .guardado:has(.marco:hover, .nombre a:hover) .nombre a {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+
+  .guardado:has(.marco:hover, .nombre a:hover) .marco svg {
+    scale: 1.04;
+  }
+}
