@@ -8,9 +8,22 @@ import { BotonGuardar } from './BotonGuardar'
 import { ImagenProducto } from './ImagenProducto'
 import estilos from './TarjetaProducto.module.css'
 
+type Props = {
+  producto: Producto
+  /** Con cuál empieza, si tiene variantes. Por defecto, la primera que se puede comprar. */
+  variante?: string
+  /** Al cambiar, la tarjeta vuelve a `variante`: su precio es el que se ha filtrado u ordenado. */
+  criterio?: string
+}
+
 /** Ponla dentro de `RejillaProductos`, que decide cuántas caben por fila. */
-export function TarjetaProducto({ producto }: { producto: Producto }) {
-  const [varianteId, setVarianteId] = useState(() => varianteInicial(producto))
+export function TarjetaProducto({ producto, variante = varianteInicial(producto), criterio }: Props) {
+  const [varianteId, setVarianteId] = useState(variante)
+  const [criterioAnterior, setCriterioAnterior] = useState(criterio)
+  if (criterio !== criterioAnterior) {
+    setCriterioAnterior(criterio)
+    setVarianteId(variante)
+  }
   const idVariante = useId()
   const { precio, pesoKg } = articuloDe(producto, varianteId)!
 

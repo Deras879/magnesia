@@ -10,13 +10,12 @@ import { Pie } from './Pie'
 export function Estructura({ children }: { children?: ReactNode }) {
   const quieto = useReducedMotion()
   const { pathname, search } = useLocation()
-  const categoria = new URLSearchParams(search).get('categoria')
   const y = useMotionValue(0)
   const contenido = useRef<HTMLElement>(null)
   const anterior = useRef({ pathname, search })
 
-  // Otra dirección u otra categoría es otra llegada. El contenido se ve desde el primer fotograma:
-  // solo se asienta. La portada trae la suya.
+  // Otra página es otra llegada. El contenido se ve desde el primer fotograma: solo se asienta.
+  // La portada trae la suya, y los filtros del catálogo mueven solo lo que cambia.
   useLayoutEffect(() => {
     if (quieto || pathname === '/') return
     y.set(14)
@@ -25,7 +24,7 @@ export function Estructura({ children }: { children?: ReactNode }) {
       llegada.stop()
       y.set(0)
     }
-  }, [pathname, categoria, quieto, y])
+  }, [pathname, quieto, y])
 
   // Al cambiar de página el foco pasa al contenido, como en una carga normal. Si solo cambia la
   // consulta (categoría, filtros) se queda donde estaba, salvo que lo enfocado haya desaparecido.
@@ -51,7 +50,8 @@ export function Estructura({ children }: { children?: ReactNode }) {
         </motion.div>
       </main>
       <Pie />
-      <ScrollRestoration />
+      {/* Toda carga completa llega con la clave «default»: sin la dirección, heredaría la altura de otra página. */}
+      <ScrollRestoration getKey={({ key, pathname, search }) => (key === 'default' ? pathname + search : key)} />
     </div>
   )
 }

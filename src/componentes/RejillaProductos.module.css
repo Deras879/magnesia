@@ -1,4 +1,5 @@
 .rejilla {
+  position: relative;
   display: grid;
   gap: 32px var(--e2);
 }
