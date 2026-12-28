@@ -1,8 +1,9 @@
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react'
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type Ref } from 'react'
+import { useId, useState, type Ref } from 'react'
 import { Link } from 'react-router'
 import { ajustarCantidad } from '../../componentes/cantidad'
 import { ElegirCantidad } from '../../componentes/ElegirCantidad'
+import { sinRepetir, useFoco } from '../../componentes/foco'
 import { ImagenProducto } from '../../componentes/ImagenProducto'
 import { ASIENTA } from '../../estilos/movimiento'
 import { cambiarCantidad, type Linea } from '../../tienda/carrito'
@@ -35,20 +36,6 @@ export function FilaCarrito({ linea, quitada, enfocar, alQuitar, alDevolver }: P
 
 const nombreDe = ({ producto, variante }: Linea) =>
   variante ? `${producto.nombre}, ${variante.nombre}` : producto.nombre
-
-/** Lleva el foco a un botón cuando aparece, también si vuelve antes de haber terminado de irse. */
-function useFoco(activo: boolean) {
-  const boton = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    if (activo) boton.current?.focus()
-  }, [activo])
-  return boton
-}
-
-/** Con Intro mantenido, el foco salta de «Quitar» a «Deshacer» y la repetición desharía lo hecho. */
-function sinRepetir(e: KeyboardEvent) {
-  if (e.repeat) e.preventDefault()
-}
 
 type PropsPuesta = Pick<Props, 'linea' | 'enfocar' | 'alQuitar'> & { ref?: Ref<HTMLElement> }
 

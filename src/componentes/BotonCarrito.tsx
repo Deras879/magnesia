@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { REBOTE, SACUDIDA } from '../estilos/movimiento'
 import { articuloDe, type Producto } from '../productos'
 import { anadirAlCarrito, useCantidadEnCarrito } from '../tienda/carrito'
+import { estadoEscrito } from './cantidad'
 import estilos from './BotonCarrito.module.css'
 
 type Props = {
@@ -17,17 +18,6 @@ type Props = {
 export function BotonCarrito(props: Props) {
   // Otra variante es otro botón: no hereda el «Añadido» de la anterior.
   return <Boton key={`${props.producto.id}:${props.varianteId}`} {...props} />
-}
-
-function estadoEscrito(existencias: number, llevas: number, cantidad: number, rechazado: boolean) {
-  if (existencias === 0) return rechazado ? 'No queda ninguna unidad' : 'Sin existencias'
-  if (llevas >= existencias) {
-    return existencias === 1 ? 'Ya llevas la única que hay' : `Ya llevas las ${existencias} que hay`
-  }
-  const resto = existencias - llevas
-  if (rechazado && cantidad > resto) return resto === 1 ? 'Solo queda 1 más' : `Solo quedan ${resto} más`
-  if (llevas > 0) return `Llevas ${llevas} de ${existencias}`
-  return existencias === 1 ? 'Queda 1' : `Quedan ${existencias}`
 }
 
 function Boton({ producto, varianteId, cantidad = 1 }: Props) {

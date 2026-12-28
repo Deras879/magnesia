@@ -12,3 +12,15 @@ export function ajustarCantidad(pedida: number | null, existencias: number, llev
   }
   return { cantidad, tope, motivo }
 }
+
+/** Cuántas quedan o cuántas se llevan ya. Tras un intento fallido, por qué no se ha podido añadir. */
+export function estadoEscrito(existencias: number, llevas: number, cantidad: number, rechazado: boolean) {
+  if (existencias === 0) return rechazado ? 'No queda ninguna unidad' : 'Sin existencias'
+  if (llevas >= existencias) {
+    return existencias === 1 ? 'Ya llevas la única que hay' : `Ya llevas las ${existencias} que hay`
+  }
+  const resto = existencias - llevas
+  if (rechazado && cantidad > resto) return resto === 1 ? 'Solo queda 1 más' : `Solo quedan ${resto} más`
+  if (llevas > 0) return `Llevas ${llevas} de ${existencias}`
+  return existencias === 1 ? 'Queda 1' : `Quedan ${existencias}`
+}

@@ -38,7 +38,7 @@ La identidad visual y cómo hacer una página que encaje están en [DESIGN.md](D
 | `/catalogo`, `/catalogo?categoria=discos` | `catalogo` | terminada |
 | `/producto/:id`, `/producto/disco-tecnico?variante=5kg` | `producto` | terminada |
 | `/carrito` | `carrito` | terminada |
-| `/deseos` | `deseos` | provisional |
+| `/deseos` | `deseos` | terminada |
 | `/compra` | `compra` | provisional |
 | cualquier otra | `no-encontrado` | terminada |
 
@@ -68,7 +68,13 @@ La cantidad no pasa de las existencias menos lo que ya hay en el carrito. `src/c
 
 ### Página de carrito
 
-Lo quitado deja en su sitio un «Deshacer» que dura hasta salir de la página o recargarla. `src/paginas/carrito/filas.ts` lo intercala con lo que sigue en el carrito y calcula a qué posición vuelve, también si se han quitado varios. Solo aparece en la pestaña donde se quitó; en las demás la línea desaparece.
+Lo quitado deja en su sitio un «Deshacer» que dura hasta salir de la página o recargarla. `src/tienda/filas.ts` lo intercala con lo que sigue en el carrito y calcula a qué posición vuelve, también si se han quitado varios. Solo aparece en la pestaña donde se quitó; en las demás la línea desaparece.
+
+### Página de lista de deseos
+
+Enseña primero lo último que se guardó. La lista guarda productos, sin variante: en los que tienen, hay que elegirla antes de pasarlos al carrito, y esa elección dura hasta salir de la página. Mientras no se elige, el precio es el más bajo de las que se pueden comprar y las existencias son la suma.
+
+Pasar al carrito añade una unidad y quita el producto de la lista. Lo que sale deja una nota en su sitio hasta salir de la página: «Ver el carrito» si se ha pasado, «Deshacer» si se ha quitado.
 
 ### Productos
 
@@ -85,7 +91,7 @@ Para añadir uno, escribe su ficha en `datos.ts` y su dibujo, con el mismo ident
 | leer el carrito | `useCarrito()`: `lineas`, `unidades` y `total` en céntimos |
 | cambiarlo | `anadirAlCarrito`, `cambiarCantidad`, `quitarDelCarrito`, `devolverAlCarrito`, `vaciarCarrito` |
 | leer los deseos | `useDeseos()`, `useEnDeseos(id)` |
-| cambiarlos | `guardarDeseo`, `quitarDeseo` |
+| cambiarlos | `guardarDeseo`, `quitarDeseo`, `devolverDeseo` |
 
 Se guardan en `localStorage` (`magnesia:carrito` y `magnesia:deseos`) solo con identificadores y cantidades. Al leerlos se descarta lo que no se entienda o ya no se venda, y se recorta lo que pase de las existencias. `anadirAlCarrito` y `cambiarCantidad` devuelven `{ ok: false, motivo }` cuando no pueden.
 

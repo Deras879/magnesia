@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { calcularCarrito } from '../../tienda/carrito'
+import { calcularCarrito, type Linea } from './carrito'
 import { juntarFilas, sitioDe, type Quitada } from './filas'
 
 const { lineas } = calcularCarrito([
@@ -13,7 +13,7 @@ const claves = lineas.map(({ clave }) => clave)
 /** Quita las líneas en ese orden, como lo hace la página. */
 function quitar(orden: number[]) {
   let quedan = lineas
-  let quitadas: Quitada[] = []
+  let quitadas: Quitada<Linea>[] = []
   for (const i of orden) {
     const antes = juntarFilas(quedan, quitadas).map((fila) => fila.linea.clave)
     quitadas = [...quitadas, { linea: lineas[i]!, delante: antes.slice(0, antes.indexOf(claves[i]!)) }]
