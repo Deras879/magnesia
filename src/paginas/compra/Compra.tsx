@@ -51,9 +51,9 @@ export function Compra() {
   const pesoKg = pesoDe(enCarrito)
   const { opciones, fallo, reintentar } = useEnvio(pesoKg)
 
-  const [entrega, setEntrega] = useState(leerBorrador)
-  const [envioId, setEnvioId] = useState<string>()
-  const [prueba, setPrueba] = useState<Prueba>('aceptado')
+  const [entrega, setEntrega] = useState(() => leerBorrador().entrega)
+  const [envioId, setEnvioId] = useState(() => leerBorrador().envioId)
+  const [prueba, setPrueba] = useState(() => leerBorrador().prueba)
   const [revisar, setRevisar] = useState(false)
   const [fase, setFase] = useState<'listo' | 'pagando' | 'hecho'>('listo')
   const [aviso, setAviso] = useState<keyof typeof avisos>()
@@ -85,7 +85,19 @@ export function Compra() {
 
   function escribir(nueva: Entrega) {
     setEntrega(nueva)
-    guardarBorrador(nueva)
+    guardarBorrador({ entrega: nueva })
+  }
+
+  function elegirEnvio(id: string) {
+    if (pagando) return
+    setEnvioId(id)
+    guardarBorrador({ envioId: id })
+  }
+
+  function elegirPrueba(id: Prueba) {
+    if (pagando) return
+    setPrueba(id)
+    guardarBorrador({ prueba: id })
   }
 
   async function pagar(evento: SubmitEvent<HTMLFormElement>) {
@@ -152,7 +164,7 @@ export function Compra() {
             titulo="Envío"
             opciones={(opciones ?? []).map((opcion) => ({ ...opcion, dato: formatearPrecio(opcion.precio) }))}
             elegida={envio?.id}
-            alElegir={(id) => !pagando && setEnvioId(id)}
+            alElegir={elegirEnvio}
           >
             <BarraCargada lineas={enCarrito} />
             <p>
@@ -174,7 +186,7 @@ export function Compra() {
             titulo="Pago simulado"
             opciones={pruebas}
             elegida={prueba}
-            alElegir={(id) => !pagando && setPrueba(id)}
+            alElegir={elegirPrueba}
           >
             <p>Elige cómo quieres que acabe, para ver los dos caminos.</p>
           </Opciones>
