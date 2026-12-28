@@ -66,3 +66,18 @@ test('dos pestañas comparten el carrito', async ({ page, context }) => {
   await otra.getByRole('button', { name: 'Añadir al carrito: Banco plano' }).click()
   await expect(enCabecera(page, 'Carrito 1 unidad')).toBeVisible()
 })
+
+test('el aviso de tope se borra si el carrito baja desde otra pestaña', async ({ page, context }) => {
+  await page.goto('/')
+  const banco = page.getByRole('article').filter({ hasText: 'Banco plano' })
+  for (let i = 0; i < 9; i++) await banco.getByRole('button', { name: /Añadir al carrito/ }).click()
+  const estado = banco.getByRole('status')
+  await expect(estado).toHaveText('Ya llevas las 8 que hay')
+  await expect(estado).toHaveAttribute('data-rechazado')
+
+  const otra = await context.newPage()
+  await otra.goto('/')
+  await otra.evaluate(() => localStorage.setItem('magnesia:carrito', '[{"id":"banco-plano","cantidad":2}]'))
+  await expect(estado).toHaveText('Llevas 2 de 8')
+  await expect(estado).not.toHaveAttribute('data-rechazado')
+})

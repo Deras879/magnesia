@@ -43,7 +43,7 @@ Las cosas corren por la barra: entran de lado, frenan y topan.
 | Momento | Qué pasa | Valor |
 |---|---|---|
 | Llegar a la portada | los seis discos entran por la derecha, de dentro afuera | `DISCO`, 70 ms entre uno y otro |
-| Llegar a otra página | el contenido sube 14 px, visible desde el primer fotograma | 0,36 s, `ASIENTA` |
+| Llegar a otra página o a otra categoría | el contenido sube 14 px, visible desde el primer fotograma | 0,36 s, `ASIENTA` |
 | Página sin contenido | la barra vacía entra por la izquierda | 0,5 s, `ASIENTA` |
 | Cambiar de página | la marca amarilla se desliza hasta el enlace activo | `DISCO` |
 | Añadir al carrito | un disco entra en la barra de la cabecera, cambia la cifra y el botón confirma 1,2 s | `DISCO` |

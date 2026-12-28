@@ -34,6 +34,14 @@ function Boton({ producto, varianteId, cantidad = 1 }: Props) {
   const existencias = articuloDe(producto, varianteId)?.existencias ?? 0
   const llevas = useCantidadEnCarrito(producto.id, varianteId)
   const [fase, setFase] = useState<'listo' | 'hecho' | 'rechazado'>('listo')
+  // Un rechazo vale para lo que había al pulsar: si cambia, el aviso rojo ya no es cierto.
+  const intento = `${llevas}:${cantidad}`
+  const [intentoAnterior, setIntentoAnterior] = useState(intento)
+  if (intento !== intentoAnterior) {
+    setIntentoAnterior(intento)
+    if (fase === 'rechazado') setFase('listo')
+  }
+
   const vuelta = useRef<ReturnType<typeof setTimeout>>(undefined)
   const mover = useAnimationControls()
   const idEstado = useId()

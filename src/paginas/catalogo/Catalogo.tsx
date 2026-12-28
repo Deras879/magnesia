@@ -11,6 +11,7 @@ export function Catalogo() {
   useTitulo(categoria?.nombre ?? 'Catálogo')
   return (
     <Aviso
+      key={categoria?.id ?? 'todo'}
       titulo={categoria?.nombre ?? 'Catálogo'}
       acciones={
         <>

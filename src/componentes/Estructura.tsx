@@ -1,5 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
-import { useEffect, useRef, type ReactNode } from 'react'
+import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { ASIENTA } from '../estilos/movimiento'
 import { Cabecera } from './Cabecera'
@@ -9,16 +9,35 @@ import { Pie } from './Pie'
 /** Lo que comparten todas las páginas. Sin `children`, pinta la ruta activa. */
 export function Estructura({ children }: { children?: ReactNode }) {
   const quieto = useReducedMotion()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const categoria = new URLSearchParams(search).get('categoria')
+  const y = useMotionValue(0)
   const contenido = useRef<HTMLElement>(null)
-  const anterior = useRef(pathname)
+  const anterior = useRef({ pathname, search })
 
-  // Al cambiar de página el foco pasa al contenido, como en una carga normal.
+  // Otra dirección u otra categoría es otra llegada. El contenido se ve desde el primer fotograma:
+  // solo se asienta. La portada trae la suya.
+  useLayoutEffect(() => {
+    if (quieto || pathname === '/') return
+    y.set(14)
+    const llegada = animate(y, 0, { duration: 0.36, ease: ASIENTA })
+    return () => {
+      llegada.stop()
+      y.set(0)
+    }
+  }, [pathname, categoria, quieto, y])
+
+  // Al cambiar de página el foco pasa al contenido, como en una carga normal. Si solo cambia la
+  // consulta (categoría, filtros) se queda donde estaba, salvo que lo enfocado haya desaparecido.
   useEffect(() => {
-    if (anterior.current === pathname) return
-    anterior.current = pathname
+    const antes = anterior.current
+    anterior.current = { pathname, search }
+    if (antes.pathname === pathname) {
+      const focoPerdido = document.activeElement === document.body
+      if (antes.search === search || !focoPerdido) return
+    }
     contenido.current?.focus({ preventScroll: true })
-  }, [pathname])
+  }, [pathname, search])
 
   return (
     <div className={estilos.estructura}>
@@ -27,13 +46,7 @@ export function Estructura({ children }: { children?: ReactNode }) {
       </a>
       <Cabecera />
       <main id="contenido" ref={contenido} tabIndex={-1}>
-        {/* Visible desde el primer fotograma: solo se asienta. La portada trae su propia llegada. */}
-        <motion.div
-          key={pathname}
-          initial={quieto || pathname === '/' ? false : { y: 14 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.36, ease: ASIENTA }}
-        >
+        <motion.div key={pathname} style={{ y }}>
           {children ?? <Outlet />}
         </motion.div>
       </main>
