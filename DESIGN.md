@@ -1,0 +1,97 @@
+# Identidad de Magnesia
+
+La tienda es una barra que se carga. Cada categoría es un disco de color, cada unidad que añades al carrito es un disco más en la barra de la cabecera, y una página sin contenido enseña la barra vacía. Es la única imagen repetida de la marca; lo demás la acompaña sin competir.
+
+Los valores están en `src/estilos/base.css` (CSS) y `src/estilos/movimiento.ts` (movimiento). Úsalos por su nombre en vez de copiar el número.
+
+## Color
+
+| Nombre | Valor | Uso |
+|---|---|---|
+| `--magnesia` | `#eef2f1` | fondo de la página |
+| `--tiza` | `#fbfcfb` | cabecera, pie, campos y texto sobre color oscuro |
+| `--goma` | `#16332f` | texto, contornos y botón principal; también una banda entera |
+| `--goma-suave` | `#4a625e` | texto secundario |
+| `--linea` | `#7d918d` | contorno de los campos |
+| `--amarillo` | `#f6c21c` | la entrada de la portada, la página activa y el paso del ratón |
+| `--error` | `#b3221f` | lo que no se ha podido hacer |
+
+Cada categoría tiene su color, `--cat-<id>`: discos rojo, barras azul, mancuernas verde, pesas rusas verde muy oscuro, bancos gris claro y accesorios rosa. Se usa en el fondo de sus imágenes y en su disco. Fuera de ahí no decores con ellos: si aparece el rojo, son discos.
+
+Sobre rojo, azul, verde y goma va texto `--tiza`. Sobre amarillo, gris y rosa, `--goma`. No hay modo oscuro ni degradados suaves; el volumen se hace con dos tonos planos.
+
+## Letra
+
+- **Anybody** (`--titular`), muy negra y ensanchada, como las letras fundidas de un disco. Solo para títulos (`h1`, `h2`), precios y los nombres sobre los discos. Peso 900 y anchura 125 % en títulos, 800 en precios.
+- **Familjen Grotesk** (`--texto`) para todo lo demás. Peso 450 en texto y 650 en controles.
+
+Tamaños: `--t-portada`, `--t-titulo` (el `h1` de una página), `--t-apartado` (`h2`), `--t-dato` (precios), `--t-base` y `--t-menor`. Nada por debajo de `--t-menor`, 15 px. Un `h1` por página, en minúsculas salvo la primera letra, sin antetítulo encima y sin resaltar una palabra suelta.
+
+## Espacio y forma
+
+- Tres distancias: `--e1` (8 px) entre cosas que van juntas, `--e2` (24 px) entre piezas y `--e3` (56 a 104 px) entre apartados.
+- La clase `contenido` centra y pone los márgenes. Todo se alinea a la izquierda con ese borde.
+- Las bandas de color van de lado a lado, con una línea `--goma` de 2 px. Como mucho dos bandas por página.
+- Esquinas: 10 px en controles (`--r-control`), 18 px en imágenes (`--r-imagen`). Sin sombras difusas.
+- Una tarjeta de producto no lleva caja alrededor: la imagen ya es el bloque.
+- Se comprueba a 375, 768 y 1280 px, y no se rompe a 320.
+
+## Movimiento
+
+Las cosas corren por la barra: entran de lado, frenan y topan.
+
+| Momento | Qué pasa | Valor |
+|---|---|---|
+| Llegar a la portada | los seis discos entran por la derecha, de dentro afuera | `DISCO`, 70 ms entre uno y otro |
+| Llegar a otra página | el contenido sube 14 px, visible desde el primer fotograma | 0,36 s, `ASIENTA` |
+| Página sin contenido | la barra vacía entra por la izquierda | 0,5 s, `ASIENTA` |
+| Cambiar de página | la marca amarilla se desliza hasta el enlace activo | `DISCO` |
+| Añadir al carrito | un disco entra en la barra de la cabecera, cambia la cifra y el botón confirma 1,2 s | `DISCO` |
+| Guardar | el corazón se llena de abajo arriba | 0,28 s |
+| No se puede | sacudida corta y una frase que dice por qué | `SACUDIDA` |
+| Cambiar de variante | el precio nuevo sube a su sitio | 0,26 s |
+| Pulsar | el botón se hunde al 97 % | 0,16 s |
+
+- Mueve solo `transform`, `translate`, `scale`, `opacity` y `clip-path`. Para grupos usa `turno()`: todo ha empezado antes de 0,45 s.
+- Ninguna animación hace esperar. Se puede pulsar otra cosa a mitad.
+- El título y el texto no aparecen con fundido: se leen desde el primer momento.
+- Con `prefers-reduced-motion` todo está en su sitio desde el principio. El CSS y `MotionConfig` lo cubren casi todo, pero una entrada con `initial` necesita `initial={quieto ? false : …}` con `useReducedMotion()`; sin eso se ve un salto de un fotograma.
+
+## Imágenes
+
+Cada producto tiene un dibujo vectorial propio en `src/productos/dibujos.tsx`. Sin fotos ni marcas reales.
+
+- Lienzo de 400 × 400 y sin fondo; el color lo pone `ImagenProducto` según la categoría.
+- Vista de frente o de lado, con lo que distingue al producto a la vista: las patas cruzadas del banco plegable, los rodillos del declinado.
+- Colores planos de la paleta, cada volumen con un tono claro y otro oscuro. Contornos no.
+- Lo que se apoya en el suelo pisa una raya de tiza (`<Suelo />`). Las barras flotan en diagonal.
+- Texto solo si ayuda a distinguir, como el 20 y el 15 de las barras.
+- `var(--tono)` es el color del fondo y sirve para los agujeros.
+
+## Textos
+
+Hablamos como quien atiende la tienda y entrena: de tú, con frases cortas y datos concretos.
+
+- Di qué es y para qué sirve. «Más corta y más fina que la de 20 kg» sirve; «calidad superior» no.
+- Los botones dicen lo que hacen: «Añadir al carrito», «Guardar», «Ver el catálogo». El mismo verbo en todas partes.
+- Un problema se cuenta con lo que ha pasado y lo que se puede hacer: «Ya llevas las 3 que hay». Sin disculpas y sin culpar.
+- Nada de urgencia, rebajas falsas, opiniones ni valoraciones.
+- Precios con `formatearPrecio` y pesos con `formatearPeso`. Punto decimal también en los textos: 2.5 kg.
+
+## Para hacer una página nueva
+
+1. Trabaja en su carpeta, `src/paginas/<pagina>/`, con su CSS en un `.module.css`. La ruta ya existe.
+2. Empieza con `useTitulo('…')` y un `h1` dentro de un bloque `contenido` con `padding-block: var(--e3)`.
+3. Reutiliza lo que hay en `src/componentes/`:
+
+| Pieza | Para qué |
+|---|---|
+| `RejillaProductos`, `TarjetaProducto` | listas de productos |
+| `ImagenProducto` | la imagen, a cualquier tamaño |
+| `BotonCarrito` | añadir, con existencias y avisos incluidos. Sobre fondo oscuro, define `--estado` y `--estado-error` en el contenedor |
+| `BotonGuardar` | lista de deseos, con texto o `soloIcono` |
+| `Aviso` | página vacía, con error o provisional |
+| clase `boton` | acción principal, una por grupo. Las demás, `boton boton--claro` |
+
+4. Todo lo que se pulsa se reconoce sin pasar el ratón (relleno, borde o subrayado), mide al menos 44 px de alto si es un control y es un `<button>` o un `<a>`. El foco visible ya viene puesto: no lo quites.
+5. Un botón que no puede cumplir usa `aria-disabled` y explica por qué al pulsarlo. No uses `disabled`.

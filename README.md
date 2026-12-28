@@ -2,6 +2,8 @@
 
 Tienda de material de gimnasio. Es un proyecto de demostración: la marca y los productos son inventados, no se vende nada y ni el pago ni el envío son reales.
 
+![Portada de Magnesia](docs/capturas/issue-1/portada-1280.png)
+
 ## Desarrollo
 
 Hace falta Node 24.
@@ -11,7 +13,64 @@ npm install
 npm run dev
 ```
 
-Antes de subir un cambio tienen que pasar `npm run lint`, `npm test` y `npm run build`.
+Antes de subir un cambio tienen que pasar `npm run lint`, `npm test`, `npm run build` y `npm run test:navegadores`.
+
+## Cómo está organizado
+
+```
+src/
+  rutas.tsx       une cada dirección con su página
+  paginas/        una carpeta por página
+  componentes/    lo que usan varias páginas
+  productos/      datos, categorías y dibujos
+  tienda/         carrito, deseos, direcciones y formato de precios
+  estilos/        valores comunes de color, letra, espacio y movimiento
+navegadores/      pruebas de navegador, un archivo por página
+```
+
+La identidad visual y cómo hacer una página que encaje están en [DESIGN.md](DESIGN.md).
+
+### Páginas
+
+| Dirección | Carpeta | Estado |
+|---|---|---|
+| `/` | `portada` | terminada |
+| `/catalogo`, `/catalogo?categoria=discos` | `catalogo` | provisional |
+| `/producto/:id` | `producto` | provisional |
+| `/carrito` | `carrito` | provisional |
+| `/deseos` | `deseos` | provisional |
+| `/compra` | `compra` | provisional |
+| cualquier otra | `no-encontrado` | terminada |
+
+Todas las rutas existen ya. Para terminar una página basta con cambiar su carpeta y su archivo de pruebas, sin tocar `src/rutas.tsx`. Los enlaces se hacen con `rutas` (`src/tienda/rutas.ts`). `Producto` recibe el producto ya buscado; si no existe, la ruta muestra «no encontrado».
+
+Es una aplicación de una sola página: al publicarla, el servidor tiene que responder con `index.html` en cualquier dirección que no sea un archivo. `npm run dev` y `npm run preview` ya lo hacen.
+
+### Productos
+
+Están en `src/productos/datos.ts`. Los precios van en céntimos de dólar. Una variante puede cambiar precio, existencias, peso y medidas; lo que no indique se toma del producto. Con variantes, las existencias del producto son la suma.
+
+Para añadir uno, escribe su ficha en `datos.ts` y su dibujo, con el mismo identificador, en `dibujos.tsx`. Si falta el dibujo, no compila.
+
+`articuloDe(producto, varianteId)` devuelve el precio y las existencias que tocan. Úsala en vez de leer `producto.precio` cuando haya una variante elegida.
+
+### Carrito y lista de deseos
+
+| Para | Usa |
+|---|---|
+| leer el carrito | `useCarrito()`: `lineas`, `unidades` y `total` en céntimos |
+| cambiarlo | `anadirAlCarrito`, `cambiarCantidad`, `quitarDelCarrito`, `vaciarCarrito` |
+| leer los deseos | `useDeseos()`, `useEnDeseos(id)` |
+| cambiarlos | `guardarDeseo`, `quitarDeseo` |
+
+Se guardan en `localStorage` (`magnesia:carrito` y `magnesia:deseos`) solo con identificadores y cantidades. Al leerlos se descarta lo que no se entienda o ya no se venda, y se recorta lo que pase de las existencias. `anadirAlCarrito` y `cambiarCantidad` devuelven `{ ok: false, motivo }` cuando no pueden.
+
+### Pruebas
+
+- `npm test`: datos y lógica, con Vitest. Son los `*.test.ts` de `src/`.
+- `npm run test:navegadores`: la tienda compilada, con Playwright en Chromium, a 1280 y a 375 px. Son los `*.spec.ts` de `navegadores/`. La primera vez hay que instalar el navegador con `npx playwright install chromium`.
+
+Cada página tiene su archivo en `navegadores/`; lo que comparten todas se prueba en `estructura.spec.ts` y las ayudas están en `comun.ts`. En los PR, `ci.yml` pasa lint, tests y build, y `navegadores.yml` las pruebas de navegador.
 
 ## Convenciones
 
