@@ -203,15 +203,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px var(--e2);
+  gap: 12px;
   margin-top: var(--e1);
 }
 
 .verCarrito {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 650;
   animation: rueda 260ms var(--asienta);
 }
 
@@ -236,10 +232,6 @@
   .variante[data-agotada]:not(:has(:checked)):hover {
     color: var(--goma);
   }
-
-  .verCarrito:hover {
-    text-decoration-thickness: 3px;
-  }
 }
 
 /* No caben el botón y la cantidad en la misma fila. */
@@ -251,6 +243,18 @@
   .boton {
     grid-column: 1;
     grid-row: 3;
+  }
+
+  /* «Guardar» y «Ver el carrito» se reparten la fila: al aparecer el segundo no baja nada. */
+  .despues {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e1);
+  }
+
+  .despues > * {
+    min-width: 0;
+    padding-inline: 6px;
   }
 }
 

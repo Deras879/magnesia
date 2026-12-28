@@ -1,0 +1,35 @@
+.vacio {
+  display: grid;
+  gap: var(--e2);
+}
+
+.barra {
+  /* `clip` si a la izquierda hay algo por encima de lo que no debe pasar. */
+  overflow: var(--recorte, visible);
+}
+
+.texto {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+.texto h2 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.texto p {
+  font-size: 1.1875rem;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.acciones > * {
+  max-width: 100%;
+}

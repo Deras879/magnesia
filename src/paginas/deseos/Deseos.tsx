@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { BarraVacia } from '../../componentes/BarraVacia'
 import { useRecogerFoco } from '../../componentes/foco'
 import { HuecoFila } from '../../componentes/HuecoFila'
+import { Vacio } from '../../componentes/Vacio'
 import { ASIENTA } from '../../estilos/movimiento'
 import { devolverDeseo, quitarDeseo, useDeseos } from '../../tienda/deseos'
 import { juntarFilas, sitioDe, type Quitada } from '../../tienda/filas'
@@ -16,7 +16,7 @@ import { FilaDeseo, type Deseo } from './FilaDeseo'
 type Retirado = Quitada<Deseo> & { pasado: boolean }
 
 export function Deseos() {
-  useTitulo('Lista de deseos')
+  useTitulo('Deseos')
   const guardados = useDeseos()
   // Se guardan del más antiguo al más reciente y se enseñan al revés.
   const deseos = useMemo(() => guardados.map((producto): Deseo => ({ clave: producto.id, producto })).reverse(), [guardados])
@@ -50,7 +50,7 @@ export function Deseos() {
     <div className={`contenido ${estilos.pagina}`}>
       <div className={estilos.encabezado}>
         <h1 ref={titulo} tabIndex={-1}>
-          Lista de deseos
+          Deseos
         </h1>
         {!vacia && (
           <p>{deseos.length === 1 ? '1 producto guardado.' : `${deseos.length} productos. Primero, lo último que guardaste.`}</p>
@@ -84,15 +84,17 @@ export function Deseos() {
           className={estilos.vacia}
           data-sube={primeros.length > 0 || undefined}
         >
-          <BarraVacia />
-          <h2>No tienes nada guardado</h2>
-          <p>
+          <Vacio
+            titulo="No tienes nada guardado"
+            acciones={
+              <Link to={rutas.catalogo} className="boton">
+                Ver el catálogo
+              </Link>
+            }
+          >
             Esta lista es para lo que te interesa y todavía no vas a comprar. Pulsa el corazón de un producto y se queda
             aquí, en este navegador, hasta que lo quites o lo pases al carrito.
-          </p>
-          <Link to={rutas.catalogo} className="boton">
-            Ver el catálogo
-          </Link>
+          </Vacio>
         </motion.section>
       )}
     </div>

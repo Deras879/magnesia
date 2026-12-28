@@ -185,7 +185,29 @@ main:focus {
   cursor: not-allowed;
 }
 
+/* Para lo secundario que va al lado de otro control: «Quitar». */
+.boton-texto {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  font-weight: 650;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+  transition: scale 160ms var(--asienta);
+}
+
+.boton-texto:active {
+  scale: 0.97;
+}
+
 @media (hover: hover) {
+  .boton-texto:hover {
+    text-decoration-thickness: 3px;
+  }
+
   .boton:not([aria-disabled='true']):hover {
     background: var(--amarillo);
     color: var(--goma);

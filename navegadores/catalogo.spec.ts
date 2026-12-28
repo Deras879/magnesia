@@ -1,6 +1,6 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 import { categorias, productos, productosDe } from '../src/productos'
-import { comprobarRuta, enCabecera, sinDesplazamientoHorizontal } from './comun'
+import { comprobarRuta, enCabecera, sinDesplazamientoHorizontal, test } from './comun'
 
 const zona = (page: Page) => page.getByRole('region', { name: 'Productos' })
 const nombres = (page: Page) => zona(page).getByRole('article').getByRole('heading')
@@ -128,13 +128,10 @@ test('atrás deshace el último filtro', async ({ page }) => {
 })
 
 test('una dirección con filtros inventados muestra el catálogo entero', async ({ page }) => {
-  const errores: Error[] = []
-  page.on('pageerror', (error) => errores.push(error))
   await page.goto('/catalogo?categoria=piscinas&marca=nadie&desde=barato&hasta=-5&disponibles=quizas&orden=azar&x=%E0%A4%A')
   await expect(page.getByRole('heading', { level: 1, name: 'Catálogo' })).toBeVisible()
   await expect(nombres(page)).toHaveCount(productos.length)
   await expect(puestos(page)).toHaveCount(0)
-  expect(errores).toEqual([])
 })
 
 test('los filtros se quitan de uno en uno, con el teclado y sin perder el foco', async ({ page }) => {
@@ -198,7 +195,7 @@ for (const preferencia of ['no-preference', 'reduce'] as const) {
       let fin = Infinity
       while (performance.now() < fin) {
         await new Promise(requestAnimationFrame)
-        const aviso = opacidad(document.querySelector('main h2')?.parentElement)
+        const aviso = opacidad(document.querySelector('[data-espera]'))
         const tarjetas = [...document.querySelectorAll('article')].map((el) => opacidad(el.closest('li')))
         vistos.push({ aviso, tarjeta: Math.max(0, ...tarjetas) })
         if (fin === Infinity && document.querySelector('main h2')) fin = performance.now() + 700

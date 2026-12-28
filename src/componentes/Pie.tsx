@@ -19,7 +19,7 @@ export function Pie() {
               <Link to={rutas.catalogo}>Catálogo</Link>
             </li>
             <li>
-              <Link to={rutas.deseos}>Lista de deseos</Link>
+              <Link to={rutas.deseos}>Deseos</Link>
             </li>
             <li>
               <Link to={rutas.carrito}>Carrito</Link>

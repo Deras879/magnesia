@@ -40,7 +40,7 @@ export function Compra({ producto, varianteId }: { producto: Producto; varianteI
       <div className={estilos.despues}>
         <BotonGuardar producto={producto} />
         {llevas > 0 && (
-          <Link to={rutas.carrito} className={estilos.verCarrito}>
+          <Link to={rutas.carrito} className={`boton boton--claro ${estilos.verCarrito}`}>
             Ver el carrito
           </Link>
         )}

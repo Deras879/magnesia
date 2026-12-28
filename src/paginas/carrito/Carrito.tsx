@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { BarraCargada } from '../../componentes/BarraCargada'
 import { useRecogerFoco } from '../../componentes/foco'
 import { HuecoFila } from '../../componentes/HuecoFila'
+import { Vacio } from '../../componentes/Vacio'
 import { ASIENTA } from '../../estilos/movimiento'
 import { devolverAlCarrito, quitarDelCarrito, useCarrito, type Linea } from '../../tienda/carrito'
 import { juntarFilas, sitioDe, type Quitada } from '../../tienda/filas'
@@ -73,11 +74,17 @@ export function Carrito() {
         <motion.div layout="position" transition={{ duration: 0.28, ease: ASIENTA }} className={estilos.lado}>
           {vacio ? (
             <section className={estilos.vacio} data-sube={primeras.length > 0 || undefined}>
-              <h2>Tu carrito está vacío</h2>
-              <p>Lo que añadas aparecerá aquí, con su cantidad y el total.</p>
-              <Link to={rutas.catalogo} className="boton">
-                Ver el catálogo
-              </Link>
+              <Vacio
+                titulo="Tu carrito está vacío"
+                barra={false}
+                acciones={
+                  <Link to={rutas.catalogo} className="boton">
+                    Ver el catálogo
+                  </Link>
+                }
+              >
+                Lo que añadas aparecerá aquí, con su cantidad y el total.
+              </Vacio>
             </section>
           ) : (
             <section aria-labelledby="total" className={estilos.resumen}>

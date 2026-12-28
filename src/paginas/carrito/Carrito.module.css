@@ -79,19 +79,6 @@
 
 .quitar {
   grid-area: 1 / 2;
-  min-width: 48px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--r-control);
-  background: transparent;
-  font-weight: 650;
-  text-decoration: underline 1px;
-  text-underline-offset: 0.2em;
-  transition: scale 160ms var(--asienta);
-}
-
-.quitar:active {
-  scale: 0.97;
 }
 
 .subtotal {
@@ -163,14 +150,9 @@
 
 /* ---------- Total y vacío ---------- */
 
-.resumen,
-.vacio {
+.resumen {
   display: grid;
   gap: 16px;
-}
-
-.vacio {
-  justify-items: start;
 }
 
 /* Se ha vaciado con la página abierta: llega. Si ya estaba vacío, entra con la página. */
@@ -197,10 +179,6 @@
 }
 
 @media (hover: hover) {
-  .quitar:hover {
-    text-decoration-thickness: 3px;
-  }
-
   .puesta:has(.marco:hover, .nombre a:hover) .nombre a {
     text-decoration-color: currentColor;
     text-decoration-thickness: 2px;

@@ -9,7 +9,7 @@ type Props = {
   acciones: ReactNode
 }
 
-/** Página sin contenido propio: provisional, vacía, no encontrada o con error. La barra está sin cargar. */
+/** Página sin contenido propio: no encontrada o con error. La barra está sin cargar. */
 export function Aviso({ titulo, children, acciones }: Props) {
   return (
     <div className={`contenido ${estilos.aviso}`}>
