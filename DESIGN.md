@@ -59,6 +59,8 @@ Las cosas corren por la barra: entran de lado, frenan y topan.
 | Llegar al carrito | los discos, uno por unidad, corren por la barra hasta el tope | `DISCO`, 50 ms entre uno y otro |
 | Quitar del carrito | la línea sale por la derecha y sus discos dejan la barra; «Deshacer» ocupa su sitio y lo de abajo sube | 0,18 s y 0,28 s, `ASIENTA` |
 | Deshacer | la línea y sus discos vuelven por donde salieron | 0,28 s, `ASIENTA`, y `DISCO` |
+| Pasar de deseos al carrito | la fila sale por la derecha y su disco entra en la barra de la cabecera; «Ver el carrito» ocupa su sitio y lo de abajo sube | 0,18 s y 0,28 s, `ASIENTA` |
+| Quitar de la lista de deseos | la fila sale por la izquierda, por donde vuelve con «Deshacer» | 0,18 s y 0,28 s, `ASIENTA` |
 | Pulsar | el botón se hunde al 97 % | 0,16 s |
 
 - Mueve solo `transform`, `translate`, `scale`, `opacity` y `clip-path`. La excepción es un panel que se despliega, con `grid-template-rows` de `0fr` a `1fr`, porque tiene que empujar lo de abajo. Para grupos usa `turno()`: todo ha empezado antes de 0,45 s.
@@ -99,10 +101,12 @@ Hablamos como quien atiende la tienda y entrena: de tú, con frases cortas y dat
 | `ImagenProducto` | la imagen, a cualquier tamaño |
 | `BotonCarrito` | añadir, con existencias y avisos incluidos. Sobre fondo oscuro, define `--estado` y `--estado-error` en el contenedor |
 | `ElegirCantidad` | cantidad con tope y motivo. Si hay varias en la página, `de` dice de qué producto es cada una |
+| `HuecoFila`, con `useFoco`, `useRecogerFoco` y `sinRepetir` | listas por filas de las que se quitan cosas: cierra el hueco y no pierde el foco |
 | `BotonGuardar` | lista de deseos, con texto o `soloIcono` |
 | `Aviso` | página vacía, con error o provisional |
 | `BarraVacia` | la barra sin cargar, para un hueco vacío dentro de una página |
 | clase `boton` | acción principal, una por grupo. Las demás, `boton boton--claro` |
 
 4. Todo lo que se pulsa se reconoce sin pasar el ratón (relleno, borde o subrayado), mide al menos 44 px de alto si es un control y es un `<button>` o un `<a>`. El foco visible ya viene puesto: no lo quites.
-5. Un botón que no puede cumplir usa `aria-disabled` y explica por qué al pulsarlo. No uses `disabled`.
+5. Un producto agotado lo dice en el botón y en las existencias. En una lista por filas, además, su imagen pierde el color.
+6. Un botón que no puede cumplir usa `aria-disabled` y explica por qué al pulsarlo. No uses `disabled`.
