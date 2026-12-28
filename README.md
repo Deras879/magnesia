@@ -2,7 +2,7 @@
 
 Tienda de material de gimnasio: discos, barras, mancuernas, pesas rusas, bancos y accesorios. Es un proyecto de demostración. La marca y los productos son inventados, y ni el pago ni el envío son reales.
 
-![Portada de Magnesia, con una barra cargada con un disco por categoría](docs/capturas/issue-7/portada-1280.webp)
+![Portada de Magnesia, con una barra cargada con un disco por categoría](docs/capturas/issue-16/portada-1280.webp)
 
 ## Qué hace
 
@@ -14,16 +14,16 @@ Tienda de material de gimnasio: discos, barras, mancuernas, pesas rusas, bancos 
 
 | Catálogo | Ficha |
 |---|---|
-| ![Catálogo filtrado por discos y barras](docs/capturas/issue-7/catalogo-1280.webp) | ![Ficha de un disco con el peso de 25 kg elegido](docs/capturas/issue-7/ficha-1280.webp) |
+| ![Catálogo filtrado por discos y barras](docs/capturas/issue-16/catalogo-1280.webp) | ![Ficha de un disco con el peso de 25 kg elegido](docs/capturas/issue-16/ficha-1280.webp) |
 | **Carrito** | **Compra** |
-| ![Carrito con tres unidades y su total](docs/capturas/issue-7/carrito-1280.webp) | ![Compra con los datos de entrega y el resumen del pedido](docs/capturas/issue-7/compra-1280.webp) |
+| ![Carrito con tres unidades y su total](docs/capturas/issue-16/carrito-1280.webp) | ![Compra con los datos de entrega y el resumen del pedido](docs/capturas/issue-16/compra-1280.webp) |
 
 En móvil:
 
 <p>
-  <img src="docs/capturas/issue-7/portada-375.webp" width="24%" alt="Portada en móvil">
-  <img src="docs/capturas/issue-7/catalogo-375.webp" width="24%" alt="Catálogo en móvil">
-  <img src="docs/capturas/issue-7/carrito-375.webp" width="24%" alt="Carrito en móvil">
+  <img src="docs/capturas/issue-16/portada-375.webp" width="24%" alt="Portada en móvil">
+  <img src="docs/capturas/issue-16/catalogo-375.webp" width="24%" alt="Catálogo en móvil">
+  <img src="docs/capturas/issue-16/carrito-375.webp" width="24%" alt="Carrito en móvil">
   <img src="docs/capturas/issue-7/hecho-375.webp" width="24%" alt="Pedido hecho en móvil">
 </p>
 
