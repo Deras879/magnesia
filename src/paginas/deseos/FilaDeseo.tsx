@@ -10,6 +10,7 @@ import { anadirAlCarrito, useCantidadEnCarrito } from '../../tienda/carrito'
 import { formatearPrecio } from '../../tienda/formato'
 import { rutas } from '../../tienda/rutas'
 import estilos from './Deseos.module.css'
+import { ignorarSegundoToque } from './dobleToque'
 import { precioDesde } from './precio'
 
 /** `clave` es el identificador del producto. */
@@ -71,8 +72,12 @@ function Guardado({ deseo: { producto }, elegida, enfocar, alElegir, alPasar, al
   const rechazado = rechazo === intento
   if (rechazo !== undefined && !rechazado) setRechazo(undefined)
 
-  function pasar() {
-    if (!falta && anadirAlCarrito(producto.id, elegida).ok) return alPasar()
+  function pasar(e: MouseEvent) {
+    if (!falta && anadirAlCarrito(producto.id, elegida).ok) {
+      ignorarSegundoToque(e)
+      alPasar()
+      return
+    }
     setRechazo(intento)
     void mover.start(SACUDIDA)
     if (falta && !agotado) selector.current?.focus()
@@ -167,18 +172,16 @@ function Guardado({ deseo: { producto }, elegida, enfocar, alElegir, alPasar, al
           className={estilos.quitar}
           aria-label={`Quitar de la lista: ${producto.nombre}`}
           onKeyDown={sinRepetir}
-          onClick={alQuitar}
+          onClick={(e) => {
+            ignorarSegundoToque(e)
+            alQuitar()
+          }}
         >
           Quitar
         </button>
       </motion.div>
     </motion.article>
   )
-}
-
-/** La nota aparece bajo el cursor: el segundo clic de un doble clic no es para ella. */
-function sinDoble(e: MouseEvent) {
-  if (e.detail > 1) e.preventDefault()
 }
 
 type PropsRetirado = Pick<Props, 'deseo' | 'elegida' | 'alDevolver'> & { pasado: boolean; ref?: Ref<HTMLDivElement> }
@@ -209,7 +212,6 @@ function Retirado({ deseo: { producto }, elegida, pasado, alDevolver, ref }: Pro
           className="boton boton--claro"
           aria-describedby={idTexto}
           onKeyDown={sinRepetir}
-          onClick={sinDoble}
         >
           Ver el carrito
         </Link>
@@ -222,8 +224,8 @@ function Retirado({ deseo: { producto }, elegida, pasado, alDevolver, ref }: Pro
           aria-describedby={idTexto}
           onKeyDown={sinRepetir}
           onClick={(e) => {
-            sinDoble(e)
-            if (!e.defaultPrevented) alDevolver()
+            ignorarSegundoToque(e)
+            alDevolver()
           }}
         >
           Deshacer

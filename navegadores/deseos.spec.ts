@@ -35,6 +35,8 @@ const nombres = (page: Page) =>
   page.getByRole('article').evaluateAll((filas) => filas.map((el) => el.getAttribute('aria-label')))
 const guardado = (page: Page, clave: 'deseos' | 'carrito') =>
   page.evaluate((c) => JSON.parse(localStorage.getItem(`magnesia:${c}`) ?? '[]') as unknown[], clave)
+/** Dos clics seguidos en el mismo punto son un doble toque, y el segundo se ignora. Esto los separa. */
+const otroGesto = (page: Page) => page.waitForTimeout(600)
 
 test('se entra, se recarga y se vuelve', async ({ page }) => {
   await comprobarRuta(page, '/deseos', 'Lista de deseos')
@@ -188,22 +190,61 @@ test('mantener Intro no deshace lo que acaba de quitar', async ({ page }) => {
   expect(await guardado(page, 'deseos')).toHaveLength(2)
 })
 
-test('un doble clic en «Quitar» no pulsa también lo que aparece debajo', async ({ page }) => {
-  for (const nombre of [DISCO, 'Barra Z']) {
-    await abrirCon(page, TRES)
-    await page.evaluate((ids) => localStorage.setItem('magnesia:deseos', JSON.stringify(ids)), TRES)
-    await page.reload()
-    await quitar(page, nombre).dblclick({ delay: 30 })
-    await expect(deshacer(page, nombre)).toBeVisible()
-    expect(await guardado(page, 'deseos')).toHaveLength(2)
-  }
+const CINCO = ['comba-cable', 'cierres-barra', 'barra-z', 'banco-plano', 'bloque-magnesia']
+
+// Al encogerse la fila, lo de abajo sube: el segundo toque cae donde había otra cosa.
+for (const espera of [30, 120, 200, 350]) {
+  test(`un doble toque a ${espera} ms solo cuenta una vez`, async ({ page, hasTouch }) => {
+    await abrirCon(page, CINCO)
+    const tocar = async (boton: ReturnType<typeof quitar>) => {
+      await otroGesto(page)
+      await boton.scrollIntoViewIfNeeded()
+      const { x, y, width, height } = (await boton.boundingBox())!
+      const punto = [x + width / 2, y + height / 2] as const
+      const pulsar = () => (hasTouch ? page.touchscreen.tap(...punto) : page.mouse.click(...punto))
+      await pulsar()
+      await page.waitForTimeout(espera)
+      await pulsar()
+      await page.waitForTimeout(100)
+      await expect(page).toHaveURL('/deseos')
+    }
+    for (const nombre of [BANCO, 'Comba de cable']) {
+      await tocar(quitar(page, nombre))
+      await expect(deshacer(page, nombre)).toBeFocused()
+      expect(await guardado(page, 'deseos')).toHaveLength(4)
+      expect(await guardado(page, 'carrito')).toEqual([])
+      await tocar(deshacer(page, nombre))
+      expect(await guardado(page, 'deseos')).toEqual(CINCO)
+    }
+    await tocar(pasar(page, BANCO))
+    expect(await guardado(page, 'deseos')).toEqual(CINCO.filter((id) => id !== 'banco-plano'))
+    expect(await guardado(page, 'carrito')).toEqual([{ id: 'banco-plano', cantidad: 1 }])
+  })
+}
+
+test('quitar varios seguidos en sitios distintos no espera a nada', async ({ page }) => {
+  await abrirCon(page, CINCO)
+  await page.evaluate(async () => {
+    for (const boton of document.querySelectorAll<HTMLElement>('button[aria-label^="Quitar de la lista"]')) {
+      const { x, y } = boton.getBoundingClientRect()
+      boton.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, clientX: x, clientY: y }))
+      await new Promise(requestAnimationFrame)
+    }
+  })
+  await expect(page.getByRole('button', { name: /^Deshacer/ })).toHaveCount(5)
 })
 
 test('deshacer devuelve cada uno a su sitio, en cualquier orden y con su variante', async ({ page }) => {
   await abrirCon(page, TRES)
   await page.getByLabel(`Peso de ${DISCO}`).selectOption('20kg')
-  for (const nombre of [BANCO, DISCO, 'Barra Z']) await quitar(page, nombre).click()
-  for (const nombre of [BANCO, 'Barra Z', DISCO]) await deshacer(page, nombre).click()
+  for (const nombre of [BANCO, DISCO, 'Barra Z']) {
+    await quitar(page, nombre).click()
+    await otroGesto(page)
+  }
+  for (const nombre of [BANCO, 'Barra Z', DISCO]) {
+    await deshacer(page, nombre).click()
+    await otroGesto(page)
+  }
   await expect(page.getByRole('article')).toHaveCount(3)
   expect(await nombres(page)).toEqual([DISCO, BANCO, 'Barra Z'])
   expect(await guardado(page, 'deseos')).toEqual(TRES)
@@ -267,8 +308,10 @@ test('con movimiento reducido quitar, deshacer y pasar funcionan igual', async (
   await abrirCon(page, TRES)
   await quitar(page, BANCO).click()
   await expect(deshacer(page, BANCO)).toBeFocused()
+  await otroGesto(page)
   await deshacer(page, BANCO).click()
   await expect(quitar(page, BANCO)).toBeFocused()
+  await otroGesto(page)
   await pasar(page, BANCO).click()
   await expect(verCarrito(page)).toBeFocused()
   expect(await guardado(page, 'deseos')).toEqual(['barra-z', 'disco-olimpico-goma'])
