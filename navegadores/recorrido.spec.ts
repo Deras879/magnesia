@@ -34,6 +34,15 @@ async function tabular(page: Page, destino: Locator) {
   throw new Error(`Con el tabulador no se llega a ${destino}`)
 }
 
+/**
+ * La página nueva está y ya tiene el foco. Pasa a `main` un instante después de verse el título: un tabulador que
+ * llegara antes lo perdería.
+ */
+async function llegar(page: Page, nombre: string) {
+  await expect(titulo(page, nombre)).toBeVisible()
+  await expect(page.getByRole('main')).toBeFocused()
+}
+
 async function pulsar(page: Page, destino: Locator) {
   await tabular(page, destino)
   await page.keyboard.press('Enter')
@@ -94,7 +103,7 @@ test('de la portada a la confirmación, recargando en cada paso', async ({ page 
 test('la tienda entera solo con el teclado', async ({ page }) => {
   await page.goto('/')
   await pulsar(page, enlace(page, 'Ver el catálogo'))
-  await expect(titulo(page, 'Catálogo')).toBeVisible()
+  await llegar(page, 'Catálogo')
 
   const filtros = boton(page, /^Filtros/)
   if (await filtros.isVisible()) await pulsar(page, filtros)
@@ -104,11 +113,12 @@ test('la tienda entera solo con el teclado', async ({ page }) => {
   await expect(page.getByRole('article')).toHaveCount(4)
 
   await pulsar(page, enlace(page, 'Barra Z'))
-  await expect(titulo(page, 'Barra Z')).toBeVisible()
+  await llegar(page, 'Barra Z')
   await pulsar(page, boton(page, 'Añadir al carrito: Barra Z'))
   await pulsar(page, enlace(page, 'Ver el carrito'))
+  await llegar(page, 'Carrito')
   await pulsar(page, enlace(page, 'Ir a la compra'))
-  await expect(titulo(page, 'Compra')).toBeVisible()
+  await llegar(page, 'Compra')
 
   for (const [etiqueta, valor] of Object.entries(DATOS)) {
     await tabular(page, campo(page, etiqueta))
@@ -116,9 +126,9 @@ test('la tienda entera solo con el teclado', async ({ page }) => {
   }
   // Intro en un campo también paga.
   await page.keyboard.press('Enter')
-  await expect(titulo(page, 'Pedido hecho')).toBeVisible()
+  await llegar(page, 'Pedido hecho')
   await pulsar(page, enlace(page, 'Ver el catálogo'))
-  await expect(titulo(page, 'Catálogo')).toBeVisible()
+  await llegar(page, 'Catálogo')
 })
 
 test('un agotado, un pago rechazado y una vuelta atrás no rompen la compra', async ({ page }) => {
