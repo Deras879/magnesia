@@ -88,6 +88,35 @@ test('una dirección pegada en la misma pestaña empieza arriba', async ({ page 
   expect(await page.evaluate(() => scrollY)).toBe(0)
 })
 
+test('volver desde una ficha con los filtros abiertos en móvil deja la tarjeta donde estaba', async ({ page }) => {
+  test.skip(page.viewportSize()!.width >= 1000, 'En escritorio siempre están a la vista.')
+  await page.goto('/catalogo')
+  const abrir = page.getByRole('button', { name: /^Filtros/ })
+  await abrir.tap()
+  await page.getByRole('checkbox', { name: 'Tarugo' }).tap()
+  await expect(cuenta(page)).toHaveText(/^\d+ de 24/)
+  const ficha = zona(page).getByRole('link', { name: 'Disco técnico' })
+  const altura = () => ficha.evaluate((el) => Math.round(el.getBoundingClientRect().y))
+  await page.waitForTimeout(600) // Que se despliegue el panel y se coloquen las tarjetas.
+  await ficha.evaluate((el) => scrollBy(0, el.getBoundingClientRect().y - 300))
+  const antes = await altura()
+  expect(antes).toBeGreaterThan(250)
+
+  await ficha.tap()
+  await expect(page).toHaveURL('/producto/disco-tecnico')
+  await page.goBack()
+  await expect(abrir).toHaveAttribute('aria-expanded', 'true')
+  await expect.poll(altura).toBe(antes)
+
+  await page.reload()
+  await expect(abrir).toHaveAttribute('aria-expanded', 'true')
+  await expect.poll(altura).toBe(antes)
+
+  // Una visita nueva empieza con ellos plegados.
+  await enCabecera(page, 'Catálogo').tap()
+  await expect(abrir).toHaveAttribute('aria-expanded', 'false')
+})
+
 test('atrás deshace el último filtro', async ({ page }) => {
   await page.goto('/catalogo')
   await abrirFiltros(page)

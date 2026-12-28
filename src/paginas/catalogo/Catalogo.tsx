@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { RejillaProductos } from '../../componentes/RejillaProductos'
 import { buscarCategoria, productos } from '../../productos'
 import { useTitulo } from '../../tienda/useTitulo'
@@ -41,7 +41,13 @@ export function Catalogo() {
   useTitulo(titulo)
   const encabezado = useSubir(titulo)
 
-  const [abierto, setAbierto] = useState(false)
+  // Con los filtros desplegados la página es más alta. Se guarda en el historial, como la altura a la que se
+  // estaba: si volver de una ficha los plegara, la lista quedaría en otro sitio.
+  const direccion = useLocation()
+  const navegar = useNavigate()
+  const abierto = direccion.state?.filtrosAbiertos === true
+  const setAbierto = (filtrosAbiertos: boolean) =>
+    navegar(direccion, { replace: true, state: { filtrosAbiertos }, preventScrollReset: true, flushSync: true })
   const idPanel = useId()
   const idOrden = useId()
   const herramientas = useRef<HTMLDivElement>(null)
@@ -54,7 +60,12 @@ export function Catalogo() {
     // 72 px es lo que tapa la cabecera.
     if (zona.current && zona.current.getBoundingClientRect().top < 72) zona.current.scrollIntoView()
     // `flushSync`: si no, la casilla marcada vuelve atrás un instante y dos cambios seguidos se pisan.
-    setParametros(escribirFiltros(nuevos), { replace: reemplazar, preventScrollReset: true, flushSync: true })
+    setParametros(escribirFiltros(nuevos), {
+      replace: reemplazar,
+      state: { filtrosAbiertos: abierto },
+      preventScrollReset: true,
+      flushSync: true,
+    })
   }
   const cambiar = (parte: Partial<Filtros>, reemplazar?: boolean) => poner({ ...filtros, ...parte }, reemplazar)
   /** Para los botones que desaparecen al pulsarlos. */
