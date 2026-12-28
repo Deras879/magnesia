@@ -85,10 +85,12 @@
 }
 
 .enlace > svg {
+  flex: none;
   width: 44px;
 }
 
-@media (max-width: 359px) {
+/* Sitio para el carrito lleno: tres cifras de unidades y dos de deseos. */
+@media (max-width: 429px) {
   .logo {
     font-size: 1rem;
     font-stretch: 85%;
@@ -96,6 +98,17 @@
 
   .enlace > svg {
     width: 32px;
+  }
+}
+
+@media (max-width: 359px) {
+  .enlace {
+    padding-inline: 3px;
+    font-size: var(--t-menor);
+  }
+
+  .enlace > svg {
+    width: 24px;
   }
 }
 

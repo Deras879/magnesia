@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { enCabecera } from './comun'
+import { productos } from '../src/productos'
+import { enCabecera, sinDesplazamientoHorizontal } from './comun'
 
 test('la cabecera lleva a cada página y marca la actual', async ({ page }) => {
   await page.goto('/')
@@ -80,4 +81,37 @@ test('el aviso de tope se borra si el carrito baja desde otra pestaña', async (
   await otra.evaluate(() => localStorage.setItem('magnesia:carrito', '[{"id":"banco-plano","cantidad":2}]'))
   await expect(estado).toHaveText('Llevas 2 de 8')
   await expect(estado).not.toHaveAttribute('data-rechazado')
+})
+
+test('la cabecera cabe con el carrito y los deseos llenos', async ({ page }) => {
+  // El peor caso posible: todas las existencias y todos los productos.
+  const lineas = productos.flatMap(({ id, existencias, variantes }) =>
+    variantes
+      ? variantes.map((v) => ({ id, variante: v.id, cantidad: v.existencias }))
+      : [{ id, cantidad: existencias }],
+  )
+  const unidades = productos.reduce((suma, producto) => suma + producto.existencias, 0)
+  await page.addInitScript(
+    ([carrito, deseos]) => {
+      localStorage.setItem('magnesia:carrito', carrito!)
+      localStorage.setItem('magnesia:deseos', deseos!)
+    },
+    [JSON.stringify(lineas), JSON.stringify(productos.map(({ id }) => id))],
+  )
+  await page.goto('/catalogo')
+  await expect(enCabecera(page, `Carrito ${unidades} unidades`)).toBeVisible()
+  await expect(enCabecera(page, `Deseos ${productos.length} productos`)).toBeVisible()
+
+  for (const ancho of [320, 359, 360, 375, 390, 412, 429, 430, 699, 700, 768, 1280]) {
+    await page.setViewportSize({ width: ancho, height: 800 })
+    await sinDesplazamientoHorizontal(page)
+    const { sobra, hueco } = await page.getByRole('banner').evaluate((cabecera) => {
+      const fila = cabecera.firstElementChild!
+      const [logo, nav] = [...fila.children].map((el) => el.getBoundingClientRect())
+      const borde = fila.getBoundingClientRect().right - parseFloat(getComputedStyle(fila).paddingRight)
+      return { sobra: nav!.right - borde, hueco: nav!.left - logo!.right }
+    })
+    expect(sobra, `a ${ancho} px la navegación invade el margen`).toBeLessThanOrEqual(0.5)
+    expect(hueco, `a ${ancho} px el logo toca la navegación`).toBeGreaterThanOrEqual(7.5)
+  }
 })
