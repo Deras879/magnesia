@@ -1,0 +1,37 @@
+name: Navegadores
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Un push nuevo a un PR cancela su ejecución anterior. En main no se cancela ninguna.
+concurrency:
+  group: navegadores-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  probar:
+    name: Pruebas de navegador
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:navegadores
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: informe-navegadores
+          path: playwright-report/
+          retention-days: 7

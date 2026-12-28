@@ -1,0 +1,279 @@
+/* En móvil, la imagen y debajo los datos. Desde 768 px, en dos columnas. */
+.ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e2);
+  padding-block: var(--e2) var(--e3);
+}
+
+/* Apaisada en móvil: el color llena los lados y el nombre y el precio caben en la primera pantalla. */
+.ficha .imagen {
+  aspect-ratio: 4 / 3;
+}
+
+/* El dibujo entra de lado y topa; su fondo no se mueve. */
+.imagen > * {
+  animation: entra 500ms var(--asienta);
+}
+
+@keyframes entra {
+  from {
+    translate: 90px 0;
+  }
+}
+
+.datos {
+  container-type: inline-size;
+  display: grid;
+  align-content: start;
+  gap: var(--e2);
+}
+
+.encabezado {
+  display: grid;
+  gap: var(--e1);
+}
+
+/* Según el ancho de su columna, para que quepa entera la palabra más larga. */
+.encabezado h1 {
+  font-size: clamp(1.5rem, 8.8cqi, 3rem);
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+.marca {
+  color: var(--goma-suave);
+}
+
+.precio {
+  font: 800 2rem / 1 var(--titular);
+  font-variant-numeric: tabular-nums;
+}
+
+.precio,
+.medidas dd {
+  animation: rueda 260ms var(--asienta);
+}
+
+@keyframes rueda {
+  from {
+    opacity: 0.3;
+    translate: 0 8px;
+  }
+}
+
+.descripcion {
+  font-size: 1.1875rem;
+}
+
+/* ---------- Variantes ---------- */
+
+.variantes {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.variantes legend {
+  padding: 0 0 var(--e1);
+  font-weight: 700;
+}
+
+.barra {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  gap: var(--e1);
+  max-width: 480px;
+}
+
+.variante {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 56px;
+  border: 2px solid var(--goma);
+  border-radius: var(--r-control);
+  background: var(--tiza);
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--rapido),
+    color var(--rapido),
+    scale 160ms var(--asienta);
+}
+
+/* El tramo de barra que se ve entre una y la siguiente. */
+.variante:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 5px);
+  left: calc(100% + 2px);
+  width: var(--e1);
+  height: 10px;
+  background: linear-gradient(#c3cfcd 0 45%, var(--linea) 45%);
+}
+
+.variante:active {
+  scale: 0.97;
+}
+
+.variante > span {
+  z-index: 1;
+}
+
+.variante > .elegida {
+  position: absolute;
+  z-index: 0;
+  inset: -2px;
+  border-radius: var(--r-control);
+  background: var(--goma);
+}
+
+.variante[data-agotada] {
+  border-color: var(--linea);
+  border-style: dashed;
+  background: transparent;
+  color: var(--goma-suave);
+}
+
+.variante:has(:checked) {
+  color: var(--tiza);
+}
+
+.agotada {
+  font-size: var(--t-menor);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+}
+
+.variante:has(:focus-visible) {
+  outline: 3px solid var(--goma);
+  outline-offset: 3px;
+}
+
+/* ---------- Peso y medidas ---------- */
+
+.medidas {
+  margin: 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.medidas > div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  padding-block: 10px;
+  border-top: 1px solid var(--linea);
+}
+
+.medidas dt {
+  color: var(--goma-suave);
+}
+
+.medidas dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+/* ---------- Comprar ---------- */
+
+.anadir {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  /* La segunda fila es la del motivo. Está siempre: ni al aparecer ni al agotarse se mueve lo de abajo. */
+  grid-template-rows: auto minmax(26px, auto);
+  column-gap: 12px;
+}
+
+.boton {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Agotado no hay cantidad que elegir y el botón ocupa toda la fila. */
+.boton:only-child {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.despues {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--e1);
+}
+
+.verCarrito {
+  animation: rueda 260ms var(--asienta);
+}
+
+/* ---------- Más de la misma categoría ---------- */
+
+.otros {
+  display: grid;
+  justify-items: start;
+  gap: 32px;
+  padding-bottom: var(--e3);
+}
+
+.otros > ul {
+  width: 100%;
+}
+
+@media (hover: hover) {
+  .variante:not(:has(:checked)):hover {
+    background: var(--amarillo);
+  }
+
+  .variante[data-agotada]:not(:has(:checked)):hover {
+    color: var(--goma);
+  }
+}
+
+/* No caben el botón y la cantidad en la misma fila. */
+@media (max-width: 359px) {
+  .anadir {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .boton {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  /* «Guardar» y «Ver el carrito» se reparten la fila: al aparecer el segundo no baja nada. */
+  .despues {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e1);
+  }
+
+  .despues > * {
+    min-width: 0;
+    padding-inline: 6px;
+  }
+}
+
+@media (min-width: 768px) {
+  .ficha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(32px, 5vw, 72px);
+    padding-top: 40px;
+  }
+
+  /* Acompaña a los datos mientras se baja. */
+  .ficha .imagen {
+    position: sticky;
+    top: calc(var(--cabecera) + var(--e2));
+    aspect-ratio: 1;
+  }
+
+  /* Cada categoría tiene cuatro productos: los otros tres llenan la fila. */
+  .otros > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

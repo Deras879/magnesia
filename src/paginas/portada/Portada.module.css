@@ -1,0 +1,149 @@
+.entrada {
+  overflow: clip;
+  background: var(--amarillo);
+  border-bottom: 2px solid var(--goma);
+}
+
+.reparto {
+  display: grid;
+  gap: 20px;
+  padding-block: 32px;
+}
+
+.titular {
+  font-size: var(--t-portada);
+  font-stretch: 135%;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+}
+
+.presentacion {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+.empezar {
+  display: grid;
+  justify-items: start;
+  gap: 32px;
+  padding-block: var(--e3);
+}
+
+.empezar > ul {
+  width: 100%;
+}
+
+/* Son cuatro: dos y dos, o las cuatro en fila. Con tres columnas, una se quedaría sola. */
+@media (min-width: 600px) {
+  .empezar > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .empezar > ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.encabezado {
+  display: grid;
+  gap: 12px;
+  font-size: 1.1875rem;
+}
+
+.nombre {
+  --estado: #c4d2cf;
+  --estado-error: var(--amarillo);
+  background: var(--goma);
+  color: var(--tiza);
+}
+
+.nombreReparto {
+  display: grid;
+  align-items: center;
+  gap: 32px;
+  padding-block: var(--e3);
+}
+
+.nombreTexto {
+  display: grid;
+  gap: var(--e2);
+  font-size: 1.1875rem;
+}
+
+.nombreTexto h2 {
+  font-size: var(--t-titulo);
+}
+
+.nombreCompra {
+  display: grid;
+  gap: 12px;
+  max-width: 320px;
+}
+
+.nombreCompra :global(.boton) {
+  border-color: var(--amarillo);
+  background: var(--amarillo);
+  color: var(--goma);
+}
+
+.precio {
+  font: 800 2rem / 1 var(--titular);
+}
+
+.ficha {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--amarillo);
+}
+
+@media (hover: hover) {
+  .nombreCompra :global(.boton):hover {
+    border-color: var(--tiza);
+    background: var(--tiza);
+  }
+
+  .ficha:hover {
+    color: var(--tiza);
+  }
+}
+
+@media (min-width: 768px) {
+  .nombreReparto {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(40px, 7vw, 112px);
+  }
+}
+
+/* La barra parte la portada en dos: el titular encima, la presentación debajo. */
+@media (min-width: 900px) {
+  .reparto {
+    grid-template:
+      'titular barra' 1fr
+      'presentacion barra' 1fr / minmax(0, 1fr) auto;
+    gap: 0 24px;
+    padding-block: 40px;
+  }
+
+  .titular {
+    /* Dos líneas justas en el hueco que dejan los discos. */
+    font-size: clamp(3.1rem, 7.3vw - 14px, 6.25rem);
+    align-self: end;
+    padding-bottom: 48px;
+  }
+
+  .presentacion {
+    align-self: start;
+    max-width: 30rem;
+    padding-top: 48px;
+  }
+
+  .reparto > nav {
+    grid-area: barra;
+  }
+}

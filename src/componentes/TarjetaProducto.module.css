@@ -1,0 +1,178 @@
+/* En móvil, imagen a la izquierda y datos a la derecha. Desde 600 px, en columna. */
+.tarjeta {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 16px;
+  height: 100%;
+}
+
+.marco {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  align-self: start;
+  overflow: hidden;
+  border-radius: var(--r-imagen);
+}
+
+.marco svg {
+  transition: scale 280ms var(--asienta);
+}
+
+.nombre {
+  grid-column: 2;
+  grid-row: 1;
+  padding-right: 52px;
+  text-wrap: balance;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.nombre a {
+  /* Más sitio para el dedo sin separar las líneas. */
+  padding-block: 6px;
+  text-decoration-color: var(--linea);
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--rapido);
+}
+
+.marca {
+  grid-column: 2;
+  grid-row: 2;
+  color: var(--goma-suave);
+  font-size: var(--t-menor);
+}
+
+.guardar {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.compra {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: end;
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e1);
+  min-height: 44px;
+}
+
+.precio {
+  font-family: var(--titular);
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  animation: rueda 260ms var(--asienta);
+}
+
+@keyframes rueda {
+  from {
+    opacity: 0.3;
+    translate: 0 8px;
+  }
+}
+
+.peso {
+  color: var(--goma-suave);
+}
+
+.selector {
+  position: relative;
+}
+
+.selector select {
+  width: 5.75rem;
+  min-height: 44px;
+  padding: 8px 32px 8px 12px;
+  border: 2px solid var(--linea);
+  border-radius: var(--r-control);
+  background: var(--tiza);
+  appearance: none;
+  text-overflow: ellipsis;
+  transition: border-color var(--rapido);
+}
+
+.selector::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 6px);
+  right: 14px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--goma);
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .tarjeta:has(.marco:hover, .nombre a:hover) .nombre a {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+
+  .tarjeta:has(.marco:hover, .nombre a:hover) .marco svg {
+    scale: 1.04;
+  }
+
+  .selector select:hover {
+    border-color: var(--goma);
+  }
+}
+
+@media (min-width: 600px) {
+  .tarjeta {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .marco,
+  .nombre,
+  .marca,
+  .compra {
+    grid-column: 1;
+  }
+
+  .marco {
+    grid-row: 1;
+  }
+
+  .nombre {
+    grid-row: 2;
+    padding: 14px 0 0;
+  }
+
+  .precio {
+    font-size: var(--t-dato);
+  }
+
+  .selector select {
+    width: 6.75rem;
+  }
+
+  .marca {
+    grid-row: 3;
+  }
+
+  .compra {
+    grid-row: 4;
+  }
+
+  .guardar {
+    top: 12px;
+    right: 12px;
+  }
+}

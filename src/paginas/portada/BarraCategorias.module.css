@@ -1,0 +1,139 @@
+.barra {
+  --altura: clamp(290px, 84vw, 400px);
+  --hueco: 5px;
+  position: relative;
+  /* Tope y manga a la vista antes del primer disco y después del último. */
+  padding-inline: 22px 14px;
+}
+
+/* Agarre moleteado: viene de fuera de la pantalla. */
+.barra::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 9px);
+  right: 100%;
+  width: 100vw;
+  height: 18px;
+  background:
+    linear-gradient(transparent 60%, rgb(22 51 47 / 0.35) 60%),
+    repeating-linear-gradient(115deg, var(--linea) 0 2px, #dfe7e5 2px 6px);
+}
+
+/* Tope y manga. */
+.barra::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 38px);
+  left: 0;
+  right: calc(-1 * var(--margen));
+  height: 76px;
+  background:
+    linear-gradient(var(--goma) 0 0) left / 14px 100% no-repeat,
+    linear-gradient(#dfe7e5 0 45%, #a9b9b6 45%) 0 50% / 100% 36px no-repeat;
+}
+
+.discos {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--hueco);
+  height: var(--altura);
+}
+
+.discos li {
+  flex: 1;
+}
+
+.disco {
+  --letra: var(--tiza);
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: calc(var(--altura) * var(--talla));
+  padding-block: 14px 10px;
+  border: 2px solid var(--goma);
+  border-radius: 12px;
+  background: var(--disco);
+  /* Canto del disco: una luz a la izquierda y sombra a la derecha. */
+  box-shadow:
+    inset 5px 0 0 rgb(255 255 255 / 0.22),
+    inset -6px 0 0 rgb(11 31 28 / 0.22);
+  color: var(--letra);
+  text-decoration: none;
+  transition: translate 240ms var(--asienta);
+}
+
+.disco[data-categoria='discos'] {
+  --disco: var(--cat-discos);
+  --talla: 1;
+}
+
+.disco[data-categoria='barras'] {
+  --disco: var(--cat-barras);
+  --talla: 1;
+}
+
+.disco[data-categoria='mancuernas'] {
+  --disco: var(--cat-mancuernas);
+  --talla: 0.93;
+}
+
+.disco[data-categoria='pesas-rusas'] {
+  --disco: var(--cat-pesas-rusas);
+  --talla: 0.86;
+}
+
+.disco[data-categoria='bancos'] {
+  --disco: var(--cat-bancos);
+  --letra: var(--goma);
+  --talla: 0.78;
+}
+
+.disco[data-categoria='accesorios'] {
+  --disco: var(--cat-accesorios);
+  --letra: var(--goma);
+  --talla: 0.7;
+}
+
+.nombre {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font: 900 clamp(1.25rem, 0.9rem + 1.5vw, 2.125rem) / 1 var(--titular);
+  font-stretch: 100%;
+  white-space: nowrap;
+}
+
+.flecha {
+  flex: none;
+}
+
+.disco:active {
+  translate: 0 4px;
+}
+
+@media (hover: hover) {
+  .disco:hover {
+    translate: 0 -12px;
+  }
+
+  .disco:hover:active {
+    translate: 0 -6px;
+  }
+}
+
+@media (min-width: 900px) {
+  .barra {
+    --altura: clamp(400px, 38vw, 540px);
+    --hueco: 6px;
+    padding-inline: 34px 40px;
+  }
+
+  .discos li {
+    flex: none;
+    width: clamp(66px, 6.7vw, 94px);
+  }
+}

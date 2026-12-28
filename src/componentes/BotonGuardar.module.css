@@ -1,0 +1,28 @@
+.icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--goma);
+  border-radius: 50%;
+  background: var(--tiza);
+  transition:
+    background-color var(--rapido),
+    scale 160ms var(--asienta);
+}
+
+.icono:active {
+  scale: 0.94;
+}
+
+/* «Guardado» es más largo que «Guardar»: se reserva su ancho. */
+.completo {
+  min-width: 9.5rem;
+}
+
+@media (hover: hover) {
+  .icono:hover {
+    background: var(--amarillo);
+  }
+}

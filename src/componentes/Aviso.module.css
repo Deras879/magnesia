@@ -1,0 +1,17 @@
+.aviso {
+  display: grid;
+  gap: var(--e2);
+  padding-block: var(--e3);
+}
+
+.texto {
+  display: grid;
+  gap: 12px;
+  font-size: 1.1875rem;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

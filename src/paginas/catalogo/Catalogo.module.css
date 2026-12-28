@@ -1,0 +1,533 @@
+/* En móvil y tableta, una columna con los filtros plegados. Desde 1000 px, los filtros van fijos a la izquierda. */
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--e3);
+}
+
+/* ---------- Buscar, abrir los filtros y ordenar ---------- */
+
+.herramientas {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  margin-top: var(--e2);
+}
+
+.buscador {
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+.buscador > svg {
+  position: absolute;
+  top: 13px;
+  left: 14px;
+  pointer-events: none;
+}
+
+.buscador input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 48px;
+  border: 2px solid var(--linea);
+  border-radius: var(--r-control);
+  background: var(--tiza);
+  color: inherit;
+  font: inherit;
+  appearance: none;
+  transition: border-color var(--rapido);
+}
+
+.buscador input::placeholder {
+  color: var(--goma-suave);
+  opacity: 1;
+}
+
+.buscador input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.borrar {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  transition: background-color var(--rapido);
+}
+
+.orden {
+  position: relative;
+}
+
+.orden > svg {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  pointer-events: none;
+}
+
+.orden select {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 32px 8px 42px;
+  border: 2px solid var(--linea);
+  border-radius: var(--r-control);
+  background: var(--tiza);
+  appearance: none;
+  text-overflow: ellipsis;
+  transition: border-color var(--rapido);
+}
+
+.flecha {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: -5px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  transition: rotate 280ms var(--asienta);
+}
+
+.abrir[aria-expanded='true'] .flecha {
+  margin-top: 5px;
+  rotate: 225deg;
+}
+
+.orden .flecha {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  pointer-events: none;
+}
+
+/* ---------- Filtros ---------- */
+
+/* Se despliega y empuja la lista hacia abajo: nunca queda encima de los productos. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 280ms var(--asienta),
+    visibility 280ms;
+}
+
+.panel[data-abierto] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.dentro {
+  min-height: 0;
+  /* Sitio para el contorno del foco, que si no se recortaría. */
+  margin-inline: -8px;
+  padding-inline: 8px;
+  overflow: hidden;
+}
+
+.grupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 20px 32px;
+  padding-block: 20px;
+}
+
+.grupo {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo legend {
+  padding: 0 0 4px;
+  font-weight: 700;
+}
+
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.casilla input {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid var(--goma-suave);
+  border-radius: 6px;
+  background: var(--tiza);
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color var(--rapido),
+    border-color var(--rapido),
+    scale 160ms var(--asienta);
+}
+
+.casilla input::before {
+  content: '';
+  width: 7px;
+  height: 12px;
+  margin-top: -3px;
+  border: solid var(--tiza);
+  border-width: 0 3px 3px 0;
+  opacity: 0;
+  rotate: 45deg;
+  scale: 0.4;
+  transition:
+    opacity var(--rapido),
+    scale 200ms var(--asienta);
+}
+
+.casilla input:checked {
+  border-color: var(--goma);
+  background: var(--goma);
+}
+
+.casilla input:checked::before {
+  opacity: 1;
+  scale: 1;
+}
+
+.casilla:active input {
+  scale: 0.9;
+}
+
+/* Una manga con su tope a la izquierda. El disco espera en la punta y al marcar corre hasta el tope. */
+.manga {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 26px;
+  margin-left: auto;
+  background:
+    linear-gradient(var(--goma) 0 0) left / 4px 18px no-repeat,
+    linear-gradient(#c3cfcd 0 50%, var(--linea) 50%) center / 100% 8px no-repeat;
+}
+
+.manga::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 5px;
+  width: 11px;
+  height: 100%;
+  border: 2px solid var(--goma);
+  border-radius: 4px;
+  background: var(--disco);
+  translate: 36px 0;
+  transition: translate 320ms var(--asienta);
+}
+
+.casilla input:checked ~ .manga::after {
+  translate: 0 0;
+}
+
+.precio {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dos cierres sobre una barra. Cada uno recorre la barra menos el ancho del otro: a igual precio se tocan. */
+.rango {
+  --cierre: 28px;
+  --tramo: calc(100% - 2 * var(--cierre));
+  position: relative;
+  height: 48px;
+}
+
+.rango::before,
+.rango::after {
+  content: '';
+  position: absolute;
+  top: 19px;
+  height: 10px;
+}
+
+.rango::before {
+  inset-inline: 0;
+  border-radius: 5px;
+  background: linear-gradient(#c3cfcd 0 45%, var(--linea) 45%);
+}
+
+.rango::after {
+  left: calc(var(--cierre) + var(--tramo) * var(--desde));
+  right: calc(var(--cierre) + var(--tramo) * (1 - var(--hasta)));
+  background: var(--goma);
+}
+
+.rango input {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  width: calc(100% - var(--cierre));
+  height: 100%;
+  margin: 0;
+  background: none;
+  appearance: none;
+  /* Solo se agarran los cierres: así ninguno de los dos campos tapa al otro. */
+  pointer-events: none;
+}
+
+.rango input:first-child {
+  left: 0;
+}
+
+.rango input:last-child {
+  right: 0;
+}
+
+.rango input::-webkit-slider-thumb {
+  width: var(--cierre);
+  height: 44px;
+  border: 2px solid var(--goma);
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--goma) 0 0) center / 2px 16px no-repeat,
+    var(--amarillo);
+  appearance: none;
+  cursor: grab;
+  pointer-events: auto;
+  transition: background-color var(--rapido);
+}
+
+.rango input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--cierre);
+  height: 44px;
+  border: 2px solid var(--goma);
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--goma) 0 0) center / 2px 16px no-repeat,
+    var(--amarillo);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.rango input:active::-webkit-slider-thumb {
+  background-color: var(--tiza);
+  cursor: grabbing;
+}
+
+/* El contorno va en el cierre que se mueve, no en toda la barra. */
+.rango input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.rango input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--goma);
+  outline-offset: 2px;
+}
+
+.rango input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--goma);
+  outline-offset: 2px;
+}
+
+.cerrar {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+/* ---------- Resultados ---------- */
+
+.zona {
+  min-width: 0;
+  padding-top: 20px;
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 44px;
+  margin-bottom: 20px;
+}
+
+.cuenta {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.cuenta > span {
+  display: inline-block;
+  animation: cambia 280ms var(--asienta);
+}
+
+@keyframes cambia {
+  from {
+    opacity: 0.3;
+    translate: 0 8px;
+  }
+}
+
+.puestos {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.puestos:empty {
+  display: none;
+}
+
+.puestos li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ficha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 2px solid var(--goma);
+  border-radius: var(--r-control);
+  background: var(--tiza);
+  font-weight: 650;
+  transition:
+    background-color var(--rapido),
+    scale 160ms var(--asienta);
+}
+
+.ficha > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ficha > svg {
+  flex: none;
+}
+
+.ficha:active {
+  scale: 0.97;
+}
+
+/* Ocupa el sitio de las tarjetas, que tardan 140 ms en desvanecerse: entra cuando ya no están. */
+.vacio[data-espera] {
+  animation: releva 280ms 160ms var(--asienta) backwards;
+}
+
+@keyframes releva {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+.salida {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .buscador input:hover,
+  .orden select:hover,
+  .casilla:hover input {
+    border-color: var(--goma);
+  }
+
+  .casilla:hover input:not(:checked),
+  .borrar:hover,
+  .ficha:hover {
+    background: var(--amarillo);
+  }
+
+  .rango input::-webkit-slider-thumb:hover {
+    background-color: var(--tiza);
+  }
+}
+
+@media (min-width: 600px) {
+  .herramientas {
+    grid-template-columns: minmax(0, 1fr) 17.5rem;
+  }
+
+  .abrir {
+    justify-self: start;
+  }
+}
+
+@media (min-width: 1000px) {
+  .pagina {
+    grid-template-columns: 248px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 40px;
+  }
+
+  .pagina > h1 {
+    grid-column: 1 / -1;
+  }
+
+  .herramientas {
+    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr) 17.5rem;
+    margin-top: 32px;
+  }
+
+  .buscador {
+    grid-column: auto;
+  }
+
+  .abrir,
+  .cerrar {
+    display: none;
+  }
+
+  .panel {
+    position: sticky;
+    top: var(--cabecera);
+    grid-column: 1;
+    grid-row: 2 / 4;
+    grid-template-rows: none;
+    align-self: start;
+    max-height: calc(100dvh - var(--cabecera));
+    margin: 16px -8px 0;
+    padding-inline: 8px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    visibility: visible;
+    transition: none;
+  }
+
+  .dentro {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .grupos {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 16px 24px;
+  }
+
+  .zona {
+    grid-column: 2;
+  }
+
+  /* La barra viene de fuera de la pantalla: que no pase por debajo de los filtros. */
+  .vacio {
+    --recorte: clip;
+  }
+}
