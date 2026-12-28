@@ -5,7 +5,8 @@ export const rutas = {
   portada: '/',
   catalogo: '/catalogo',
   categoria: (id: CategoriaId) => `/catalogo?categoria=${id}`,
-  producto: (id: string) => `/producto/${id}`,
+  producto: (id: string, variante?: string) =>
+    `/producto/${id}${variante ? `?variante=${encodeURIComponent(variante)}` : ''}`,
   carrito: '/carrito',
   deseos: '/deseos',
   compra: '/compra',

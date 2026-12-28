@@ -54,7 +54,8 @@ Las cosas corren por la barra: entran de lado, frenan y topan.
 | Añadir al carrito | un disco entra en la barra de la cabecera, cambia la cifra y el botón confirma 1,2 s | `DISCO` |
 | Guardar | el corazón se llena de abajo arriba | 0,28 s |
 | No se puede | sacudida corta y una frase que dice por qué | `SACUDIDA` |
-| Cambiar de variante | el precio nuevo sube a su sitio | 0,26 s |
+| Llegar a una ficha | el dibujo entra por la derecha sobre su color, que no se mueve | 0,5 s, `ASIENTA` |
+| Cambiar de variante | en la ficha, la marca corre por la barra hasta la elegida; el precio, el peso y las medidas nuevos suben a su sitio | `DISCO` y 0,26 s |
 | Pulsar | el botón se hunde al 97 % | 0,16 s |
 
 - Mueve solo `transform`, `translate`, `scale`, `opacity` y `clip-path`. La excepción es un panel que se despliega, con `grid-template-rows` de `0fr` a `1fr`, porque tiene que empujar lo de abajo. Para grupos usa `turno()`: todo ha empezado antes de 0,45 s.

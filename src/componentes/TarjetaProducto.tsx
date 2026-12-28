@@ -26,15 +26,17 @@ export function TarjetaProducto({ producto, variante = varianteInicial(producto)
   }
   const idVariante = useId()
   const { precio, pesoKg } = articuloDe(producto, varianteId)!
+  // La ficha se abre con lo elegido aquí. La inicial es la suya y no hace falta decirla.
+  const ficha = rutas.producto(producto.id, varianteId === varianteInicial(producto) ? undefined : varianteId)
 
   return (
     <article className={estilos.tarjeta}>
       {/* Repite el enlace del nombre para quien pulsa la imagen; con teclado basta uno. */}
-      <Link to={rutas.producto(producto.id)} className={estilos.marco} tabIndex={-1} aria-hidden>
+      <Link to={ficha} className={estilos.marco} tabIndex={-1} aria-hidden>
         <ImagenProducto producto={producto} decorativa />
       </Link>
       <h3 className={estilos.nombre}>
-        <Link to={rutas.producto(producto.id)}>{producto.nombre}</Link>
+        <Link to={ficha}>{producto.nombre}</Link>
       </h3>
       <div className={estilos.guardar}>
         <BotonGuardar producto={producto} soloIcono />
