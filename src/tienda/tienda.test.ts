@@ -8,7 +8,7 @@ import {
   quitarDelCarrito,
   vaciarCarrito,
 } from './carrito'
-import { almacenDeseos, guardarDeseo, quitarDeseo } from './deseos'
+import { almacenDeseos, devolverDeseo, guardarDeseo, quitarDeseo } from './deseos'
 import { formatearPeso, formatearPrecio } from './formato'
 
 const carrito = () => calcularCarrito(almacenCarrito.leer())
@@ -142,6 +142,15 @@ test('guarda deseos sin repetir y los quita', () => {
   expect(guardado('magnesia:deseos')).toEqual(['barra-z', 'barra-hexagonal'])
   quitarDeseo('barra-z')
   expect(guardado('magnesia:deseos')).toEqual(['barra-hexagonal'])
+})
+
+test('un deseo devuelto vuelve a su sitio, y no se mueve si ya está', () => {
+  for (const id of ['barra-z', 'comba-cable', 'banco-plano']) guardarDeseo(id)
+  quitarDeseo('comba-cable')
+  devolverDeseo('comba-cable', 1)
+  expect(almacenDeseos.leer()).toEqual(['barra-z', 'comba-cable', 'banco-plano'])
+  devolverDeseo('comba-cable', 0)
+  expect(almacenDeseos.leer()).toEqual(['barra-z', 'comba-cable', 'banco-plano'])
 })
 
 test('da formato a precios y pesos', () => {

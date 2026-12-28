@@ -20,9 +20,15 @@ export function quitarDeseo(id: string) {
   almacenDeseos.guardar(almacenDeseos.leer().filter((otro) => otro !== id))
 }
 
+/** Deshace un «quitar»: el producto vuelve a su sitio. Si ya está otra vez, no lo mueve. */
+export function devolverDeseo(id: string, sitio: number) {
+  const ids = almacenDeseos.leer()
+  if (!ids.includes(id)) almacenDeseos.guardar([...ids.slice(0, sitio), id, ...ids.slice(sitio)])
+}
+
 export const useEnDeseos = (id: string) => almacenDeseos.useValor().includes(id)
 
-/** Los productos guardados. */
+/** Los productos guardados, del más antiguo al más reciente. */
 export function useDeseos() {
   const ids = almacenDeseos.useValor()
   return useMemo(() => ids.flatMap((id) => buscarProducto(id) ?? []), [ids])
