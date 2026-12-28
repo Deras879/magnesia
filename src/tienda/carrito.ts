@@ -79,6 +79,13 @@ export function quitarDelCarrito(id: string, variante?: string) {
   almacenCarrito.guardar(almacenCarrito.leer().filter((linea) => !esLinea(linea, id, variante)))
 }
 
+/** Deshace un «quitar»: la línea vuelve con su cantidad y a su sitio. Si ya está otra vez, no la toca. */
+export function devolverAlCarrito({ id, variante, cantidad }: LineaGuardada, sitio: number) {
+  const lineas = almacenCarrito.leer()
+  if (lineas.some((linea) => esLinea(linea, id, variante))) return
+  almacenCarrito.guardar([...lineas.slice(0, sitio), { id, variante, cantidad }, ...lineas.slice(sitio)])
+}
+
 export const vaciarCarrito = () => almacenCarrito.guardar([])
 
 export function calcularCarrito(guardadas: LineaGuardada[]) {
