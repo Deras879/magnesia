@@ -57,6 +57,35 @@ test('enseña cada variante con su precio, cantidad y subtotal, y el total', asy
   await expect(page).toHaveURL('/producto/disco-olimpico-goma?variante=25kg')
 })
 
+test('la cabecera lleva los mismos colores que la barra, y al quitar sale el disco que toca', async ({ page }) => {
+  const ROJO = 'rgb(207, 46, 43)'
+  const AZUL = 'rgb(28, 82, 176)'
+  const GRIS = 'rgb(216, 225, 224)'
+  await abrirCon(page, [
+    { id: 'banco-plano', cantidad: 1 },
+    { id: 'disco-olimpico-goma', variante: '20kg', cantidad: 2 },
+    { id: 'barra-z', cantidad: 1 },
+  ])
+  const cabecera = () =>
+    enCabecera(page, /Carrito/)
+      .locator('rect[fill^="var(--cat-"]')
+      .evaluateAll((discos) => discos.map((el) => getComputedStyle(el).fill))
+  const barra = () =>
+    page
+      .getByRole('main')
+      .locator('span[style*="--cat-"]')
+      .evaluateAll((discos) => discos.map((el) => getComputedStyle(el).backgroundColor))
+  const ambas = async (colores: string[]) => {
+    await expect.poll(cabecera).toEqual(colores)
+    await expect.poll(barra).toEqual(colores)
+  }
+  await ambas([GRIS, ROJO, ROJO, AZUL])
+  await quitar(page, 'Banco plano').click()
+  await ambas([ROJO, ROJO, AZUL])
+  await deshacer(page, 'Banco plano').click()
+  await ambas([GRIS, ROJO, ROJO, AZUL])
+})
+
 test('cambiar una variante recalcula la suya y el total, y se conserva', async ({ page }) => {
   await abrirCon(page, TRES)
   await mas(page, DISCO_20).click()

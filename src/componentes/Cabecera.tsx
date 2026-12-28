@@ -19,7 +19,7 @@ function Contador({ valor, unidad, unidades }: { valor: number; unidad: string; 
 }
 
 export function Cabecera() {
-  const { unidades } = useCarrito()
+  const { lineas, unidades } = useCarrito()
   const guardados = useDeseos().length
   return (
     <header className={estilos.cabecera}>
@@ -50,7 +50,7 @@ export function Cabecera() {
             {({ isActive }) => (
               <>
                 {isActive && <MarcaEnlace className={estilos.marca} />}
-                <BarraCarrito unidades={unidades} />
+                <BarraCarrito lineas={lineas} />
                 <span className={estilos.largo}>Carrito</span>{' '}
                 <Contador valor={unidades} unidad="unidad" unidades="unidades" />
               </>

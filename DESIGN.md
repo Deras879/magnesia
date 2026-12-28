@@ -1,6 +1,6 @@
 # Identidad de Magnesia
 
-La tienda es una barra que se carga. Cada categoría es un disco de color, cada unidad que añades al carrito es un disco más en la barra de la cabecera, y una página sin contenido enseña la barra vacía. Es la única imagen repetida de la marca; lo demás la acompaña sin competir.
+La tienda es una barra que se carga. Cada categoría es un disco de color, cada unidad que añades al carrito es un disco más en la barra de la cabecera, y una página sin contenido enseña la barra vacía. En la cabecera caben cinco discos: si hay más unidades, cada producto conserva al menos uno mientras haya sitio, en el orden del carrito, y la cifra dice cuántas son. Es la única imagen repetida de la marca; lo demás la acompaña sin competir.
 
 Los valores están en `src/estilos/base.css` (CSS) y `src/estilos/movimiento.ts` (movimiento). Úsalos por su nombre en vez de copiar el número.
 
@@ -51,13 +51,13 @@ Las cosas corren por la barra: entran de lado, frenan y topan.
 | Abrir los filtros en móvil | el panel se despliega y empuja la lista | 0,28 s, `ASIENTA` |
 | Página sin contenido | la barra vacía entra por la izquierda | 0,5 s, `ASIENTA` |
 | Cambiar de página | la marca amarilla se desliza hasta el enlace activo | `DISCO` |
-| Añadir al carrito | un disco entra en la barra de la cabecera, cambia la cifra y el botón confirma 1,2 s | `DISCO` |
+| Añadir al carrito | un disco del color de su categoría entra en la barra de la cabecera, cambia la cifra y el botón confirma 1,2 s | `DISCO` |
 | Guardar | el corazón se llena de abajo arriba | 0,28 s |
 | No se puede | sacudida corta y una frase que dice por qué | `SACUDIDA` |
 | Llegar a una ficha | el dibujo entra por la derecha sobre su color, que no se mueve | 0,5 s, `ASIENTA` |
 | Cambiar de variante | en la ficha, la marca corre por la barra hasta la elegida; el precio, el peso y las medidas nuevos suben a su sitio | `DISCO` y 0,26 s |
 | Llegar al carrito | los discos, uno por unidad, corren por la barra hasta el tope | `DISCO`, 50 ms entre uno y otro |
-| Quitar del carrito | la línea sale por la derecha y sus discos dejan la barra; «Deshacer» ocupa su sitio y lo de abajo sube | 0,18 s y 0,28 s, `ASIENTA` |
+| Quitar del carrito | la línea sale por la derecha y sus discos dejan la barra y la de la cabecera, donde los demás corren hacia el tope; «Deshacer» ocupa su sitio y lo de abajo sube | 0,18 s y 0,28 s, `ASIENTA` |
 | Deshacer | la línea y sus discos vuelven por donde salieron | 0,28 s, `ASIENTA`, y `DISCO` |
 | Pasar de deseos al carrito | la fila sale por la derecha y su disco entra en la barra de la cabecera; «Ver el carrito» ocupa su sitio y lo de abajo sube | 0,18 s y 0,28 s, `ASIENTA` |
 | Quitar de la lista de deseos | la fila sale por la izquierda, por donde vuelve con «Deshacer» | 0,18 s y 0,28 s, `ASIENTA` |
@@ -68,7 +68,7 @@ Las cosas corren por la barra: entran de lado, frenan y topan.
 | Pedido hecho | los discos corren hasta el tope y detrás entra el cierre, que los sujeta: a esa barra ya no se le añade nada | `DISCO`, el cierre como mucho 0,45 s después |
 | Pulsar | el botón se hunde al 97 % | 0,16 s |
 
-- Mueve solo `transform`, `translate`, `scale`, `opacity` y `clip-path`. La excepción es un panel que se despliega, con `grid-template-rows` de `0fr` a `1fr`, porque tiene que empujar lo de abajo. Para grupos usa `turno()`: todo ha empezado antes de 0,45 s.
+- Mueve solo `transform`, `translate`, `scale`, `opacity` y `clip-path`. Hay dos excepciones: un panel que se despliega, con `grid-template-rows` de `0fr` a `1fr`, porque tiene que empujar lo de abajo, y el alto de los discos de la cabecera, porque `scale` les deformaría el contorno. Para grupos usa `turno()`: todo ha empezado antes de 0,45 s.
 - Ninguna animación hace esperar. Se puede pulsar otra cosa a mitad.
 - El título y el texto no aparecen con fundido: se leen desde el primer momento.
 - Con `prefers-reduced-motion` todo está en su sitio desde el principio. El CSS y `MotionConfig` lo cubren casi todo, pero una entrada con `initial` necesita `initial={quieto ? false : …}` con `useReducedMotion()`; sin eso se ve un salto de un fotograma.
