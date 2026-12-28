@@ -1,0 +1,264 @@
+.pagina {
+  display: grid;
+  gap: var(--e2);
+  padding-block: var(--e3);
+}
+
+/* Recibe el foco si desaparece lo que lo tenía, pero no es un control. */
+.pagina h1:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ---------- La barra ---------- */
+
+.barra {
+  position: relative;
+  width: min(100%, 720px);
+}
+
+/* Encima de la manga, que empieza en el 38 % y tiene un tope de 14 px. */
+.discos {
+  position: absolute;
+  inset: 8px 0 8px calc(38% + 16px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 3px;
+  /* El disco que no cabe pasa a otra fila, fuera de la vista: nunca se ve uno cortado. */
+  overflow: hidden;
+}
+
+.discos > span {
+  display: grid;
+  align-items: center;
+  width: 14px;
+  height: 64px;
+}
+
+.discos > span > span {
+  border: 2px solid var(--goma);
+  border-radius: 4px;
+}
+
+/* ---------- Lista ---------- */
+
+.columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e2);
+}
+
+.lista {
+  position: relative;
+  container-type: inline-size;
+  border-top: 1px solid var(--linea);
+}
+
+.lista > li {
+  position: relative;
+  border-bottom: 1px solid var(--linea);
+}
+
+.puesta {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px 16px;
+  width: 100%;
+  padding-block: 20px 8px;
+}
+
+.marco {
+  align-self: start;
+  overflow: hidden;
+  border-radius: var(--r-imagen);
+}
+
+.marco svg {
+  transition: scale 280ms var(--asienta);
+}
+
+.datos {
+  align-self: center;
+  color: var(--goma-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.nombre {
+  color: var(--goma);
+  font: 700 1.1875rem / 1.2 var(--texto);
+  letter-spacing: normal;
+}
+
+.nombre a {
+  /* Más sitio para el dedo sin separar las líneas. */
+  display: inline-block;
+  padding-block: 6px;
+  text-decoration-color: var(--linea);
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--rapido);
+}
+
+.controles {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  /* La segunda fila es la del motivo. Está siempre: al aparecer no mueve lo de abajo. */
+  grid-template-rows: 48px minmax(26px, auto);
+  column-gap: 12px;
+}
+
+.quitar {
+  grid-area: 1 / 2;
+  min-width: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-control);
+  background: transparent;
+  font-weight: 650;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+  transition: scale 160ms var(--asienta);
+}
+
+.quitar:active {
+  scale: 0.97;
+}
+
+.subtotal {
+  grid-area: 1 / 3;
+  align-self: center;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  color: var(--goma-suave);
+  font-size: var(--t-menor);
+  line-height: 1.2;
+}
+
+.cifra {
+  color: var(--goma);
+  font: 800 1.25rem / 1 var(--titular);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  animation: rueda 260ms var(--asienta);
+}
+
+@keyframes rueda {
+  from {
+    opacity: 0.3;
+    translate: 0 8px;
+  }
+}
+
+.quitada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding-block: 12px;
+  color: var(--goma-suave);
+}
+
+.quitada button {
+  flex: none;
+}
+
+/* A 320 px un subtotal de cuatro cifras no cabe junto a los botones. */
+@container (max-width: 325px) {
+  .subtotal {
+    grid-area: 3 / 1 / auto / -1;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    justify-items: start;
+    padding-bottom: 12px;
+  }
+}
+
+@container (min-width: 620px) {
+  .puesta {
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    column-gap: var(--e2);
+    padding-block: 20px;
+  }
+
+  .controles {
+    grid-column: 3;
+    grid-template-columns: auto auto 132px;
+    align-self: center;
+    /* Lo que ocupa la fila del motivo, para que los controles queden a media altura. */
+    margin-top: 26px;
+  }
+}
+
+/* ---------- Total y vacío ---------- */
+
+.resumen,
+.vacio {
+  display: grid;
+  gap: 16px;
+}
+
+.vacio {
+  justify-items: start;
+}
+
+/* Se ha vaciado con la página abierta: llega. Si ya estaba vacío, entra con la página. */
+.vacio[data-sube] {
+  animation: sube 280ms var(--asienta);
+}
+
+@keyframes sube {
+  from {
+    translate: 0 14px;
+  }
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e1) 16px;
+}
+
+.total .cifra {
+  font-size: 2rem;
+}
+
+@media (hover: hover) {
+  .quitar:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .puesta:has(.marco:hover, .nombre a:hover) .nombre a {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+
+  .puesta:has(.marco:hover, .nombre a:hover) .marco svg {
+    scale: 1.04;
+  }
+}
+
+@media (min-width: 600px) {
+  .resumen {
+    width: 360px;
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 1080px) {
+  .columnas:has(.lista) {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    column-gap: clamp(40px, 5vw, 72px);
+  }
+
+  /* Acompaña a la lista mientras se baja. */
+  .lista + .lado {
+    position: sticky;
+    top: calc(var(--cabecera) + var(--e2));
+    align-self: start;
+    padding-top: 20px;
+  }
+}
