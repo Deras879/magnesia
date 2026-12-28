@@ -82,7 +82,8 @@ export function escribirFiltros(filtros: Filtros): URLSearchParams {
 
 // ---------- Búsqueda ----------
 
-const palabrasDe = (texto: string): string[] => normalizar(texto).match(/[a-z0-9.]+/g) ?? []
+/** Números y letras van aparte, para que «20kg» sea lo mismo que «20 kg». El punto solo cuenta entre cifras. */
+const palabrasDe = (texto: string): string[] => normalizar(texto).match(/\d+(?:\.\d+)?|[a-z]+/g) ?? []
 
 /** «planos» también encuentra «plano», y «hexagonales», «hexagonal». */
 const sinPlural = (palabra: string) => (palabra.length > 3 ? palabra.replace(/(?<=[^aeiou])es$|s$/, '') : palabra)
