@@ -2,11 +2,11 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { BotonCarrito } from '../../componentes/BotonCarrito'
 import { BotonGuardar } from '../../componentes/BotonGuardar'
+import { ajustarCantidad } from '../../componentes/cantidad'
+import { ElegirCantidad } from '../../componentes/ElegirCantidad'
 import { articuloDe, type Producto } from '../../productos'
 import { useCantidadEnCarrito } from '../../tienda/carrito'
 import { rutas } from '../../tienda/rutas'
-import { ajustarCantidad } from './cantidad'
-import { ElegirCantidad } from './ElegirCantidad'
 import estilos from './Producto.module.css'
 
 /** Cantidad, «Añadir al carrito» y «Guardar». */
