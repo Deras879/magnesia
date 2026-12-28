@@ -102,7 +102,7 @@ test('la cabecera cabe con el carrito y los deseos llenos', async ({ page }) => 
   await expect(enCabecera(page, `Carrito ${unidades} unidades`)).toBeVisible()
   await expect(enCabecera(page, `Deseos ${productos.length} productos`)).toBeVisible()
 
-  for (const ancho of [320, 359, 360, 375, 390, 412, 429, 430, 699, 700, 768, 1280]) {
+  for (const ancho of [320, 359, 360, 375, 390, 412, 429, 430, 739, 740, 768, 1280]) {
     await page.setViewportSize({ width: ancho, height: 800 })
     await sinDesplazamientoHorizontal(page)
     const { sobra, hueco } = await page.getByRole('banner').evaluate((cabecera) => {
