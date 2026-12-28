@@ -35,7 +35,7 @@ La identidad visual y cómo hacer una página que encaje están en [DESIGN.md](D
 | Dirección | Carpeta | Estado |
 |---|---|---|
 | `/` | `portada` | terminada |
-| `/catalogo`, `/catalogo?categoria=discos` | `catalogo` | provisional |
+| `/catalogo`, `/catalogo?categoria=discos` | `catalogo` | terminada |
 | `/producto/:id` | `producto` | provisional |
 | `/carrito` | `carrito` | provisional |
 | `/deseos` | `deseos` | provisional |
@@ -45,6 +45,20 @@ La identidad visual y cómo hacer una página que encaje están en [DESIGN.md](D
 Todas las rutas existen ya. Para terminar una página basta con cambiar su carpeta y su archivo de pruebas, sin tocar `src/rutas.tsx`. Los enlaces se hacen con `rutas` (`src/tienda/rutas.ts`). `Producto` recibe el producto ya buscado; si no existe, la ruta muestra «no encontrado».
 
 Es una aplicación de una sola página: al publicarla, el servidor tiene que responder con `index.html` en cualquier dirección que no sea un archivo. `npm run dev` y `npm run preview` ya lo hacen.
+
+### Catálogo
+
+Lo que se elige está en la dirección y en ningún otro sitio. `src/paginas/catalogo/filtros.ts` la lee, la escribe y busca.
+
+| Parámetro | Valor |
+|---|---|
+| `buscar` | texto; cada palabra tiene que ser el principio de una del nombre, la marca o la categoría |
+| `categoria`, `marca` | un identificador; se repiten para elegir varias |
+| `desde`, `hasta` | precio en dólares enteros, los dos incluidos |
+| `disponibles` | `si` |
+| `orden` | `precio-asc`, `precio-desc` o `nombre`; sin él, por categoría |
+
+Un valor que no existe se ignora. En un producto con variantes, el precio y las existencias se miran en cada una: sale si alguna cumple las dos cosas, y la tarjeta se abre con esa variante. El orden por precio usa el que enseña la tarjeta.
 
 ### Productos
 

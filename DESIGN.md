@@ -43,7 +43,12 @@ Las cosas corren por la barra: entran de lado, frenan y topan.
 | Momento | Qué pasa | Valor |
 |---|---|---|
 | Llegar a la portada | los seis discos entran por la derecha, de dentro afuera | `DISCO`, 70 ms entre uno y otro |
-| Llegar a otra página o a otra categoría | el contenido sube 14 px, visible desde el primer fotograma | 0,36 s, `ASIENTA` |
+| Llegar a otra página | el contenido sube 14 px, visible desde el primer fotograma | 0,36 s, `ASIENTA` |
+| Cambiar el título sin cambiar de página | solo el título sube 14 px | 0,36 s, `ASIENTA` |
+| Filtrar, buscar u ordenar | lo que sale se desvanece y lo que queda se desliza a su sitio | 0,14 s y 0,28 s, `ASIENTA` |
+| Quedarse sin resultados | cuando ya no están las tarjetas, el aviso sube 14 px | 0,28 s tras 0,16 s, `ASIENTA` |
+| Marcar una categoría | su disco corre por la manga hasta el tope | 0,32 s, `ASIENTA` |
+| Abrir los filtros en móvil | el panel se despliega y empuja la lista | 0,28 s, `ASIENTA` |
 | Página sin contenido | la barra vacía entra por la izquierda | 0,5 s, `ASIENTA` |
 | Cambiar de página | la marca amarilla se desliza hasta el enlace activo | `DISCO` |
 | Añadir al carrito | un disco entra en la barra de la cabecera, cambia la cifra y el botón confirma 1,2 s | `DISCO` |
@@ -52,7 +57,7 @@ Las cosas corren por la barra: entran de lado, frenan y topan.
 | Cambiar de variante | el precio nuevo sube a su sitio | 0,26 s |
 | Pulsar | el botón se hunde al 97 % | 0,16 s |
 
-- Mueve solo `transform`, `translate`, `scale`, `opacity` y `clip-path`. Para grupos usa `turno()`: todo ha empezado antes de 0,45 s.
+- Mueve solo `transform`, `translate`, `scale`, `opacity` y `clip-path`. La excepción es un panel que se despliega, con `grid-template-rows` de `0fr` a `1fr`, porque tiene que empujar lo de abajo. Para grupos usa `turno()`: todo ha empezado antes de 0,45 s.
 - Ninguna animación hace esperar. Se puede pulsar otra cosa a mitad.
 - El título y el texto no aparecen con fundido: se leen desde el primer momento.
 - Con `prefers-reduced-motion` todo está en su sitio desde el principio. El CSS y `MotionConfig` lo cubren casi todo, pero una entrada con `initial` necesita `initial={quieto ? false : …}` con `useReducedMotion()`; sin eso se ve un salto de un fotograma.
@@ -86,11 +91,12 @@ Hablamos como quien atiende la tienda y entrena: de tú, con frases cortas y dat
 
 | Pieza | Para qué |
 |---|---|
-| `RejillaProductos`, `TarjetaProducto` | listas de productos |
+| `RejillaProductos`, `TarjetaProducto` | listas de productos. Si la lista cambia, la rejilla mueve las tarjetas |
 | `ImagenProducto` | la imagen, a cualquier tamaño |
 | `BotonCarrito` | añadir, con existencias y avisos incluidos. Sobre fondo oscuro, define `--estado` y `--estado-error` en el contenedor |
 | `BotonGuardar` | lista de deseos, con texto o `soloIcono` |
 | `Aviso` | página vacía, con error o provisional |
+| `BarraVacia` | la barra sin cargar, para un hueco vacío dentro de una página |
 | clase `boton` | acción principal, una por grupo. Las demás, `boton boton--claro` |
 
 4. Todo lo que se pulsa se reconoce sin pasar el ratón (relleno, borde o subrayado), mide al menos 44 px de alto si es un control y es un `<button>` o un `<a>`. El foco visible ya viene puesto: no lo quites.
